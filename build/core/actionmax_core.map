@@ -1,0 +1,1089 @@
+Archive member included to satisfy reference by file (symbol)
+
+/opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+                              build/core/gw_core_bridge.o (__aeabi_uldivmod)
+/opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+                              /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o) (__udivmoddi4)
+/opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+                              /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o) (__aeabi_ldiv0)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/core/main.o
+ .data          0x00000000        0x0 build/core/main.o
+ .bss           0x00000000        0x0 build/core/main.o
+ .comment       0x00000000       0x46 build/core/main.o
+ .ARM.attributes
+                0x00000000       0x30 build/core/main.o
+ .text          0x00000000        0x0 build/core/gw_core_bridge.o
+ .data          0x00000000        0x0 build/core/gw_core_bridge.o
+ .bss           0x00000000        0x0 build/core/gw_core_bridge.o
+ .text.__errno  0x00000000        0x8 build/core/gw_core_bridge.o
+ .text.core_memchr
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_memcmp
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strchr
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strcmp
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strlen
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strncmp
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strncpy
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strrchr
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strstr
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strcat
+                0x00000000       0x16 build/core/gw_core_bridge.o
+ .text.core_strtol
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strtod
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.memmove  0x00000000       0x30 build/core/gw_core_bridge.o
+ .text.__aeabi_memcpy
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.__aeabi_memcpy4
+                0x00000000       0x2c build/core/gw_core_bridge.o
+ .text.__aeabi_memcpy8
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.__aeabi_memmove
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.__aeabi_memmove4
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.__aeabi_memmove8
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.__aeabi_memset
+                0x00000000        0xa build/core/gw_core_bridge.o
+ .text.__aeabi_memset4
+                0x00000000       0x2a build/core/gw_core_bridge.o
+ .text.__aeabi_memset8
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.__aeabi_memclr
+                0x00000000        0x8 build/core/gw_core_bridge.o
+ .text.__aeabi_memclr4
+                0x00000000        0x6 build/core/gw_core_bridge.o
+ .text.__aeabi_memclr8
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.core_isalnum
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_isalpha
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_isspace
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_isupper
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_islower
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_isxdigit
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_tolower
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_toupper
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_abort
+                0x00000000       0x12 build/core/gw_core_bridge.o
+ .text.core_qsort
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_pow
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_malloc
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_free
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_realloc
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_calloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_ftell
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_feof
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_ferror
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_fgetc
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_fgets
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_remove
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_puts
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_printf
+                0x00000000       0x24 build/core/gw_core_bridge.o
+ .text.core_fprintf
+                0x00000000       0x24 build/core/gw_core_bridge.o
+ .text.core_vprintf
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_vfprintf
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_sprintf
+                0x00000000       0x24 build/core/gw_core_bridge.o
+ .text.core_vsprintf
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_vsnprintf
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_rand
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_assert_func
+                0x00000000       0x12 build/core/gw_core_bridge.o
+ .text.core_setjmp
+                0x00000000       0x10 build/core/gw_core_bridge.o
+ .text.core_longjmp
+                0x00000000       0x10 build/core/gw_core_bridge.o
+ .text.core_f_opendir
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_f_closedir
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_f_readdir
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_get_inactive_buffer
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_clear_active_buffer
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_clear_inactive_buffer
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_wait_for_vblank
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_set_refresh_rate
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_sync
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_clone
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_sleep_while_swap_pending
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_get_pixel_position
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_is_swap_pending
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_backlight_set
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_backlight_get
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_backlight_on
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_backlight_off
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_setup_framebuffers
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_get_bonus_pool
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_set_clut
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_clear_active_buffer
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_clear_inactive_buffer
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_get_buffer_length
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_clear_buffers
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_get_buffer_size
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_start_playing_full_length
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_get_buffer_full_length
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_audio_stop_playing
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_audio_init
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_audio_sample_rate_get
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_audio_volume_get
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_audio_volume_set
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_itc_malloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_itc_calloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_itc_init
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_itc_get_free_size
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_ram_malloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_ram_calloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_ram_get_free_size
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_dtc_malloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_dtc_calloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_dtc_init
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_dtc_get_free_size
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_time
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_GW_GetCurrentMillis
+                0x00000000       0x46 build/core/gw_core_bridge.o
+ .text.core_GW_GetCurrentSubSeconds
+                0x00000000       0x30 build/core/gw_core_bridge.o
+ .text.core_HAL_Delay
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_HAL_GetTick
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_system_get_app
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_dma2d_m2m_rgb565_start
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_dma2d_m2m_rgb565_start_ex
+                0x00000000       0x20 build/core/gw_core_bridge.o
+ .text.core_dma2d_r2m_rgb565_start
+                0x00000000       0x1a build/core/gw_core_bridge.o
+ .text.core_dma2d_poll
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_input_read_battery
+                0x00000000       0x16 build/core/gw_core_bridge.o
+ .text.core_odroid_display_get_scaling_mode
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_display_set_scaling_mode
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_display_get_filter_mode
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_cache_file_in_flash
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_cache_file_in_ram
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_sdcard_mkdir
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_settings_app_int32_get
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_settings_app_int32_set
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_common_emu_sound_loop_is_muted
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_common_emu_enable_dwt_cycles
+                0x00000000       0x30 build/core/gw_core_bridge.o
+ .text.core_common_emu_get_dwt_cycles
+                0x00000000        0xc build/core/gw_core_bridge.o
+ .text.core_common_emu_clear_dwt_cycles
+                0x00000000        0xc build/core/gw_core_bridge.o
+ .text.core_ahb_malloc
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_ahb_calloc
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.core_ahb_get_free_size
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_odroid_settings_cpu_oc_level_get
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_SystemClock_Config
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_get_ofw_is_mario
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_system_get_path
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_crc32_le
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_cpumon_sleep
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_strncat
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_settings_ActiveGameGenieCodes_is_enabled
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_sscanf
+                0x00000000       0x24 build/core/gw_core_bridge.o
+ .text.core_odroid_settings_Palette_get
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_settings_Palette_set
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.strtok   0x00000000       0x6c build/core/gw_core_bridge.o
+ .text.core_fputs
+                0x00000000       0x2e build/core/gw_core_bridge.o
+ .text.core_atoi
+                0x00000000       0x12 build/core/gw_core_bridge.o
+ .text.core_strcasecmp
+                0x00000000       0x40 build/core/gw_core_bridge.o
+ .text.core_strncasecmp
+                0x00000000       0x3e build/core/gw_core_bridge.o
+ .text.core_fputc
+                0x00000000       0x2e build/core/gw_core_bridge.o
+ .text.core_rewind
+                0x00000000       0x12 build/core/gw_core_bridge.o
+ .text.core_getenv
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.core_strtoul
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_rg_storage_copy_file_range_to_ram
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_ram_init
+                0x00000000       0x1c build/core/gw_core_bridge.o
+ .text.core_calculate_sha1_file
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_calculate_sha1_file_limit
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_calculate_sha1_hw
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_localtime
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_gettimeofday
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_rg_storage_stat
+                0x00000000       0x16 build/core/gw_core_bridge.o
+ .text.core_rg_storage_exists
+                0x00000000       0x1e build/core/gw_core_bridge.o
+ .text.core_rg_storage_get_adjacent_files
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_rg_basename
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_GW_SetUnixTM
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_JPEG_DecodeGetSize
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_JPEG_DecodeDeInit
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lzma_inflate
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_lz4_uncompress
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lz4_get_file_size
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_system_switch_app
+                0x00000000       0x12 build/core/gw_core_bridge.o
+ .text.core_exit
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_common_emu_frame_loop_reset
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_get_SystemCoreClock
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_cache_file_in_flash_relocate
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_pcm_attach
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_pcm_audio_enable
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_pcm_audio_set
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_pcm_audio_setpos
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_pcm_audio_pos
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_i18n_get_text_width
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_i18n_draw_text_line
+                0x00000000       0x26 build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_dialog
+                0x00000000       0x1a build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_draw_logo
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_draw_battery
+                0x00000000       0x22 build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_clock
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_sd_io_set_poll
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_rg_storage_scandir
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.core_rg_storage_delete
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_get_darken_pixel_d
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_i18n_get_text_height
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_get_font_size
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_get_font_width
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_draw_fill_rect
+                0x00000000       0x1a build/core/gw_core_bridge.o
+ .text.core_odroid_display_get_backlight
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_display_set_backlight
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_cosf
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_sqrtf
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_log10
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_imlib_draw_image
+                0x00000000       0x14 build/core/gw_core_bridge.o
+ .text.malloc   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.calloc   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.free     0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.realloc  0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.unlikely.abort
+                0x00000000        0x6 build/core/gw_core_bridge.o
+ .text.exit     0x00000000        0x6 build/core/gw_core_bridge.o
+ .text.memcmp   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.strchr   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.strcmp   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.strlen   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.strncmp  0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.sprintf  0x00000000       0x24 build/core/gw_core_bridge.o
+ .text.fwrite   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.fputs    0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.fputc    0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.rewind   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.getenv   0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.strtoul  0x00000000        0x4 build/core/gw_core_bridge.o
+ .text.core_lookup_data_in_flash
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_store_data_in_flash
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_store_data_set_progress_cb
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_store_data_begin
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_store_data_append
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_store_data_finish
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_store_data_abort
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_lcd_get_mode
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_odroid_overlay_draw_progress_bar
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_rg_storage_mkdir
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .text.core_rg_dirname
+                0x00000000        0xe build/core/gw_core_bridge.o
+ .bss.saved_strtok
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .rodata._ctype_
+                0x00000000      0x101 build/core/gw_core_bridge.o
+ .data.core_rand_state
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .bss.core_errno_storage
+                0x00000000        0x4 build/core/gw_core_bridge.o
+ .comment       0x00000000       0x46 build/core/gw_core_bridge.o
+ .ARM.attributes
+                0x00000000       0x30 build/core/gw_core_bridge.o
+ .text          0x00000000        0x0 build/core/gw_core_i18n.o
+ .data          0x00000000        0x0 build/core/gw_core_i18n.o
+ .bss           0x00000000        0x0 build/core/gw_core_i18n.o
+ .rodata.gw_i18n.str1.1
+                0x00000000        0xa build/core/gw_core_i18n.o
+ .text.gw_i18n  0x00000000       0x88 build/core/gw_core_i18n.o
+ .debug_info    0x00000000     0x31f4 build/core/gw_core_i18n.o
+ .debug_abbrev  0x00000000      0x3a8 build/core/gw_core_i18n.o
+ .debug_loclists
+                0x00000000       0xe1 build/core/gw_core_i18n.o
+ .debug_aranges
+                0x00000000       0x20 build/core/gw_core_i18n.o
+ .debug_rnglists
+                0x00000000       0x2c build/core/gw_core_i18n.o
+ .debug_line    0x00000000      0x3e5 build/core/gw_core_i18n.o
+ .debug_str     0x00000000     0x2124 build/core/gw_core_i18n.o
+ .comment       0x00000000       0x46 build/core/gw_core_i18n.o
+ .debug_frame   0x00000000       0x34 build/core/gw_core_i18n.o
+ .ARM.attributes
+                0x00000000       0x30 build/core/gw_core_i18n.o
+ .text          0x00000000        0x0 build/core/gw_core_entry.o
+ .data          0x00000000        0x0 build/core/gw_core_entry.o
+ .bss           0x00000000        0x0 build/core/gw_core_entry.o
+ .ARM.attributes
+                0x00000000       0x1e build/core/gw_core_entry.o
+ .text          0x00000000       0x30 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .data          0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .bss           0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_line_str
+                0x00000000       0xc2 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .debug_frame   0x00000000       0x2c /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .ARM.attributes
+                0x00000000       0x20 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+ .text          0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .data          0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .bss           0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .text.__udivmoddi4
+                0x00000000      0x320 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.extab.text.__udivmoddi4
+                0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.exidx.text.__udivmoddi4
+                0x00000000        0x8 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .debug_frame   0x00000000       0x44 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .ARM.attributes
+                0x00000000       0x32 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+ .text          0x00000000        0x4 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+ .data          0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+ .bss           0x00000000        0x0 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+ .debug_line_str
+                0x00000000       0xc6 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+ .ARM.attributes
+                0x00000000       0x20 /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM_EMU          0x2404b000         0x000b5000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/core/main.o
+LOAD build/core/gw_core_bridge.o
+LOAD build/core/gw_core_i18n.o
+LOAD build/core/gw_core_entry.o
+LOAD /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a
+                0x0004b000                        __RAM_UC_LENGTH__ = 0x4b000
+                0x000b5000                        __RAM_EMU_LENGTH__ = (0x100000 - __RAM_UC_LENGTH__)
+                0x24000000                        __RAM_START__ = 0x24000000
+                0x2404b000                        __RAM_EMU_START__ = (__RAM_START__ + __RAM_UC_LENGTH__)
+                0x24100000                        __RAM_EMU_END__ = (__RAM_EMU_START__ + __RAM_EMU_LENGTH__)
+
+.core_entry     0x2404b000      0xe40
+ *(.core_entry)
+ .core_entry    0x2404b000       0x24 build/core/gw_core_entry.o
+                0x2404b000                gnw_core_entry
+ *(.gw_core_bridge_probe)
+ .gw_core_bridge_probe
+                0x2404b024        0x8 build/core/gw_core_bridge.o
+                0x2404b024                GW_CORE_BUILT_ABI_SIZE
+                0x2404b028                GW_CORE_BUILT_ABI_VERSION
+                0x2404b02c                        . = ALIGN (0x4)
+ *(.text*)
+ .text.Screenshot
+                0x2404b02c        0x4 build/core/main.o
+ .text.SaveState
+                0x2404b030       0x40 build/core/main.o
+ .text.LoadState
+                0x2404b070       0x78 build/core/main.o
+ .text.blit     0x2404b0e8        0x4 build/core/main.o
+ .text.px_luma  0x2404b0ec       0x44 build/core/main.o
+ .text.app_main
+                0x2404b130      0x91c build/core/main.o
+                0x2404b130                app_main
+ .text.gw_core_bridge_init
+                0x2404ba4c        0x2 build/core/gw_core_bridge.o
+                0x2404ba4c                gw_core_bridge_init
+ *fill*         0x2404ba4e        0x2 
+ .text.startup.gw_core_impure_ptr_init
+                0x2404ba50       0x18 build/core/gw_core_bridge.o
+ .text.core_strcpy
+                0x2404ba68        0xe build/core/gw_core_bridge.o
+                0x2404ba68                core_strcpy
+ .text.memcpy   0x2404ba76       0x92 build/core/gw_core_bridge.o
+                0x2404ba76                memcpy
+ .text.memset   0x2404bb08       0x6e build/core/gw_core_bridge.o
+                0x2404bb08                memset
+ .text.core_fopen
+                0x2404bb76        0xe build/core/gw_core_bridge.o
+                0x2404bb76                core_fopen
+ .text.core_fclose
+                0x2404bb84        0xe build/core/gw_core_bridge.o
+                0x2404bb84                core_fclose
+ .text.core_fread
+                0x2404bb92       0x14 build/core/gw_core_bridge.o
+                0x2404bb92                core_fread
+ .text.core_fwrite
+                0x2404bba6       0x14 build/core/gw_core_bridge.o
+                0x2404bba6                core_fwrite
+ .text.core_fseek
+                0x2404bbba        0xe build/core/gw_core_bridge.o
+                0x2404bbba                core_fseek
+ .text.core_snprintf
+                0x2404bbc8       0x24 build/core/gw_core_bridge.o
+                0x2404bbc8                core_snprintf
+ .text.core_lcd_swap
+                0x2404bbec        0xe build/core/gw_core_bridge.o
+                0x2404bbec                core_lcd_swap
+ .text.core_lcd_get_active_buffer
+                0x2404bbfa        0xe build/core/gw_core_bridge.o
+                0x2404bbfa                core_lcd_get_active_buffer
+ .text.core_lcd_clear_buffers
+                0x2404bc08        0xe build/core/gw_core_bridge.o
+                0x2404bc08                core_lcd_clear_buffers
+ .text.core_audio_start_playing
+                0x2404bc16        0xe build/core/gw_core_bridge.o
+                0x2404bc16                core_audio_start_playing
+ .text.core_audio_get_active_buffer
+                0x2404bc24        0xe build/core/gw_core_bridge.o
+                0x2404bc24                core_audio_get_active_buffer
+ .text.core_odroid_audio_mute
+                0x2404bc32        0xe build/core/gw_core_bridge.o
+                0x2404bc32                core_odroid_audio_mute
+ .text.core_wdog_refresh
+                0x2404bc40        0xe build/core/gw_core_bridge.o
+                0x2404bc40                core_wdog_refresh
+ .text.core_odroid_system_init
+                0x2404bc4e        0xe build/core/gw_core_bridge.o
+                0x2404bc4e                core_odroid_system_init
+ .text.core_odroid_system_emu_init
+                0x2404bc5c       0x14 build/core/gw_core_bridge.o
+                0x2404bc5c                core_odroid_system_emu_init
+ .text.core_odroid_system_emu_load_state
+                0x2404bc70        0xe build/core/gw_core_bridge.o
+                0x2404bc70                core_odroid_system_emu_load_state
+ .text.core_odroid_input_read_gamepad
+                0x2404bc7e        0xe build/core/gw_core_bridge.o
+                0x2404bc7e                core_odroid_input_read_gamepad
+ .text.core_odroid_overlay_draw_text
+                0x2404bc8c       0x20 build/core/gw_core_bridge.o
+                0x2404bc8c                core_odroid_overlay_draw_text
+ .text.core_common_emu_frame_loop
+                0x2404bcac        0xe build/core/gw_core_bridge.o
+                0x2404bcac                core_common_emu_frame_loop
+ .text.core_common_emu_input_loop
+                0x2404bcba        0xe build/core/gw_core_bridge.o
+                0x2404bcba                core_common_emu_input_loop
+ .text.core_common_emu_input_loop_handle_turbo
+                0x2404bcc8        0xe build/core/gw_core_bridge.o
+                0x2404bcc8                core_common_emu_input_loop_handle_turbo
+ .text.core_common_emu_sound_get_volume
+                0x2404bcd6        0xe build/core/gw_core_bridge.o
+                0x2404bcd6                core_common_emu_sound_get_volume
+ .text.core_common_emu_sound_sync
+                0x2404bce4        0xe build/core/gw_core_bridge.o
+                0x2404bce4                core_common_emu_sound_sync
+ .text.core_common_ingame_overlay
+                0x2404bcf2        0xe build/core/gw_core_bridge.o
+                0x2404bcf2                core_common_ingame_overlay
+ .text.core_JPEG_DecodeToFrameInit
+                0x2404bd00        0xe build/core/gw_core_bridge.o
+                0x2404bd00                core_JPEG_DecodeToFrameInit
+ .text.core_JPEG_DecodeToFrame
+                0x2404bd0e       0x1a build/core/gw_core_bridge.o
+                0x2404bd0e                core_JPEG_DecodeToFrame
+ *(.rodata*)
+ .rodata.SaveState.str1.1
+                0x2404bd28      0x100 build/core/main.o
+                                  0x3 (size before relaxing)
+ .rodata.LoadState.str1.1
+                0x2404be28        0x0 build/core/main.o
+                                  0x3 (size before relaxing)
+ .rodata.app_main.str1.1
+                0x2404be28        0x0 build/core/main.o
+                                 0xf6 (size before relaxing)
+ .rodata.str1.1
+                0x2404be28        0x0 build/core/main.o
+                                  0x5 (size before relaxing)
+ .rodata        0x2404be28       0x14 build/core/main.o
+ *(.glue_7)
+ .glue_7        0x2404be3c        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x2404be3c        0x0 linker stubs
+                0x2404be3c                        . = ALIGN (0x4)
+                0x2404be3c                        __CORE_INIT_ARRAY_START__ = .
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+ .init_array    0x2404be3c        0x4 build/core/gw_core_bridge.o
+                0x2404be40                        __CORE_INIT_ARRAY_END__ = .
+
+.vfp11_veneer   0x2404be40        0x0
+ .vfp11_veneer  0x2404be40        0x0 linker stubs
+
+.v4_bx          0x2404be40        0x0
+ .v4_bx         0x2404be40        0x0 linker stubs
+
+.iplt           0x2404be40        0x0
+ .iplt          0x2404be40        0x0 build/core/main.o
+
+.rel.dyn        0x2404be40        0x0
+ .rel.iplt      0x2404be40        0x0 build/core/main.o
+
+.data           0x2404be40       0x10
+ *(.data*)
+ .data.env.0    0x2404be40        0x4 build/core/main.o
+ .data.stream_next_idx
+                0x2404be44        0x4 build/core/main.o
+ .data.table_pos
+                0x2404be48        0x4 build/core/main.o
+ .data.out_fps_milli
+                0x2404be4c        0x4 build/core/main.o
+                0x2404be50                        __CORE_CODE_END__ = .
+
+.igot.plt       0x2404be50        0x0
+ .igot.plt      0x2404be50        0x0 build/core/main.o
+
+.bss            0x2404be60    0x29f00
+                0x2404be60                        . = ALIGN (0x8)
+ *(.bss*)
+ .bss.sel_hold.1
+                0x2404be60        0x2 build/core/main.o
+ .bss.mix.2     0x2404be62      0x72e build/core/main.o
+ .bss.beep      0x2404c590        0x4 build/core/main.o
+ .bss.flash     0x2404c594        0x2 build/core/main.o
+ .bss.lit_hist  0x2404c596        0x1 build/core/main.o
+ *fill*         0x2404c597        0x1 
+ .bss.speed     0x2404c598        0x4 build/core/main.o
+ .bss.st        0x2404c59c       0x1c build/core/main.o
+ .bss.audio_buf
+                0x2404c5b8      0x72e build/core/main.o
+ *fill*         0x2404cce6       0x1a 
+ .bss.jpeg_work
+                0x2404cd00    0x1d000 build/core/main.o
+ .bss.jpg_in    0x24069d00     0xc000 build/core/main.o
+ .bss.bad_jpeg  0x24075d00        0x1 build/core/main.o
+ .bss.open_err  0x24075d01       0x40 build/core/main.o
+ *fill*         0x24075d41        0x3 
+ .bss.hdr       0x24075d44       0x10 build/core/main.o
+ .bss.gwld_file
+                0x24075d54        0x4 build/core/main.o
+ .bss._impure_ptr
+                0x24075d58        0x4 build/core/gw_core_bridge.o
+                0x24075d58                _impure_ptr
+ *(COMMON)
+                0x24075d60                        . = ALIGN (0x8)
+ *fill*         0x24075d5c        0x4 
+                0x24075d60                        __CORE_BSS_END__ = .
+                0x00000001                        ASSERT ((__CORE_BSS_END__ <= __RAM_EMU_END__), Error: core code+data+bss overflows RAM_EMU)
+                0x24075d60                        __exidx_start = .
+                0x24075d60                        __exidx_end = .
+
+/DISCARD/
+ *(.fini_array*)
+ *(.preinit_array*)
+ *(.ARM.exidx*)
+ *(.ARM.extab*)
+ *(.comment)
+ *(.ARM.attributes)
+OUTPUT(build/core/actionmax_core.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000     0xf212
+ .debug_info    0x00000000     0x4e56 build/core/main.o
+ .debug_info    0x00004e56     0xa3bc build/core/gw_core_bridge.o
+
+.debug_abbrev   0x00000000      0xe45
+ .debug_abbrev  0x00000000      0x689 build/core/main.o
+ .debug_abbrev  0x00000689      0x7bc build/core/gw_core_bridge.o
+
+.debug_loclists
+                0x00000000     0x46df
+ .debug_loclists
+                0x00000000      0xbae build/core/main.o
+ .debug_loclists
+                0x00000bae     0x3b31 build/core/gw_core_bridge.o
+
+.debug_aranges  0x00000000      0x858
+ .debug_aranges
+                0x00000000       0x48 build/core/main.o
+ .debug_aranges
+                0x00000048      0x810 build/core/gw_core_bridge.o
+
+.debug_rnglists
+                0x00000000      0xb66
+ .debug_rnglists
+                0x00000000      0x233 build/core/main.o
+ .debug_rnglists
+                0x00000233      0x933 build/core/gw_core_bridge.o
+
+.debug_line     0x00000000     0x5322
+ .debug_line    0x00000000     0x1271 build/core/main.o
+ .debug_line    0x00001271     0x40b1 build/core/gw_core_bridge.o
+
+.debug_str      0x00000000     0x3092
+ .debug_str     0x00000000     0x3092 build/core/main.o
+                               0x278d (size before relaxing)
+ .debug_str     0x00003092        0x0 build/core/gw_core_bridge.o
+                               0x3997 (size before relaxing)
+
+.debug_frame    0x00000000     0x142c
+ .debug_frame   0x00000000       0xac build/core/main.o
+ .debug_frame   0x000000ac     0x1380 build/core/gw_core_bridge.o
+
+Cross Reference Table
+
+Symbol                                            File
+GW_CORE_BUILT_ABI_SIZE                            build/core/gw_core_bridge.o
+GW_CORE_BUILT_ABI_VERSION                         build/core/gw_core_bridge.o
+__CORE_INIT_ARRAY_END__                           build/core/gw_core_entry.o
+__CORE_INIT_ARRAY_START__                         build/core/gw_core_entry.o
+__aeabi_idiv0                                     /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+__aeabi_ldiv0                                     /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_dvmd_tls.o)
+                                                  /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+__aeabi_memclr                                    build/core/gw_core_bridge.o
+__aeabi_memclr4                                   build/core/gw_core_bridge.o
+__aeabi_memclr8                                   build/core/gw_core_bridge.o
+__aeabi_memcpy                                    build/core/gw_core_bridge.o
+__aeabi_memcpy4                                   build/core/gw_core_bridge.o
+__aeabi_memcpy8                                   build/core/gw_core_bridge.o
+__aeabi_memmove                                   build/core/gw_core_bridge.o
+__aeabi_memmove4                                  build/core/gw_core_bridge.o
+__aeabi_memmove8                                  build/core/gw_core_bridge.o
+__aeabi_memset                                    build/core/gw_core_bridge.o
+__aeabi_memset4                                   build/core/gw_core_bridge.o
+__aeabi_memset8                                   build/core/gw_core_bridge.o
+__aeabi_uldivmod                                  /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+                                                  build/core/gw_core_bridge.o
+__errno                                           build/core/gw_core_bridge.o
+__udivmoddi4                                      /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_udivmoddi4.o)
+                                                  /opt/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/15.2.1/thumb/v7e-m+dp/hard/libgcc.a(_aeabi_uldivmod.o)
+_ctype_                                           build/core/gw_core_bridge.o
+_impure_ptr                                       build/core/gw_core_bridge.o
+abort                                             build/core/gw_core_bridge.o
+app_main                                          build/core/main.o
+                                                  build/core/gw_core_entry.o
+calloc                                            build/core/gw_core_bridge.o
+core_GW_GetCurrentMillis                          build/core/gw_core_bridge.o
+core_GW_GetCurrentSubSeconds                      build/core/gw_core_bridge.o
+core_GW_SetUnixTM                                 build/core/gw_core_bridge.o
+core_HAL_Delay                                    build/core/gw_core_bridge.o
+core_HAL_GetTick                                  build/core/gw_core_bridge.o
+core_JPEG_DecodeDeInit                            build/core/gw_core_bridge.o
+core_JPEG_DecodeGetSize                           build/core/gw_core_bridge.o
+core_JPEG_DecodeToFrame                           build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_JPEG_DecodeToFrameInit                       build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_SystemClock_Config                           build/core/gw_core_bridge.o
+core_abort                                        build/core/gw_core_bridge.o
+core_ahb_calloc                                   build/core/gw_core_bridge.o
+core_ahb_get_free_size                            build/core/gw_core_bridge.o
+core_ahb_malloc                                   build/core/gw_core_bridge.o
+core_assert_func                                  build/core/gw_core_bridge.o
+core_atoi                                         build/core/gw_core_bridge.o
+core_audio_clear_active_buffer                    build/core/gw_core_bridge.o
+core_audio_clear_buffers                          build/core/gw_core_bridge.o
+core_audio_clear_inactive_buffer                  build/core/gw_core_bridge.o
+core_audio_get_active_buffer                      build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_audio_get_buffer_full_length                 build/core/gw_core_bridge.o
+core_audio_get_buffer_length                      build/core/gw_core_bridge.o
+core_audio_get_buffer_size                        build/core/gw_core_bridge.o
+core_audio_start_playing                          build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_audio_start_playing_full_length              build/core/gw_core_bridge.o
+core_audio_stop_playing                           build/core/gw_core_bridge.o
+core_calculate_sha1_file                          build/core/gw_core_bridge.o
+core_calculate_sha1_file_limit                    build/core/gw_core_bridge.o
+core_calculate_sha1_hw                            build/core/gw_core_bridge.o
+core_calloc                                       build/core/gw_core_bridge.o
+core_common_emu_clear_dwt_cycles                  build/core/gw_core_bridge.o
+core_common_emu_enable_dwt_cycles                 build/core/gw_core_bridge.o
+core_common_emu_frame_loop                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_common_emu_frame_loop_reset                  build/core/gw_core_bridge.o
+core_common_emu_get_dwt_cycles                    build/core/gw_core_bridge.o
+core_common_emu_input_loop                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_common_emu_input_loop_handle_turbo           build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_common_emu_sound_get_volume                  build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_common_emu_sound_loop_is_muted               build/core/gw_core_bridge.o
+core_common_emu_sound_sync                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_common_ingame_overlay                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_cosf                                         build/core/gw_core_bridge.o
+core_cpumon_sleep                                 build/core/gw_core_bridge.o
+core_crc32_le                                     build/core/gw_core_bridge.o
+core_dma2d_m2m_rgb565_start                       build/core/gw_core_bridge.o
+core_dma2d_m2m_rgb565_start_ex                    build/core/gw_core_bridge.o
+core_dma2d_poll                                   build/core/gw_core_bridge.o
+core_dma2d_r2m_rgb565_start                       build/core/gw_core_bridge.o
+core_dtc_calloc                                   build/core/gw_core_bridge.o
+core_dtc_get_free_size                            build/core/gw_core_bridge.o
+core_dtc_init                                     build/core/gw_core_bridge.o
+core_dtc_malloc                                   build/core/gw_core_bridge.o
+core_exit                                         build/core/gw_core_bridge.o
+core_f_closedir                                   build/core/gw_core_bridge.o
+core_f_opendir                                    build/core/gw_core_bridge.o
+core_f_readdir                                    build/core/gw_core_bridge.o
+core_fclose                                       build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_feof                                         build/core/gw_core_bridge.o
+core_ferror                                       build/core/gw_core_bridge.o
+core_fgetc                                        build/core/gw_core_bridge.o
+core_fgets                                        build/core/gw_core_bridge.o
+core_fopen                                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_fprintf                                      build/core/gw_core_bridge.o
+core_fputc                                        build/core/gw_core_bridge.o
+core_fputs                                        build/core/gw_core_bridge.o
+core_fread                                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_free                                         build/core/gw_core_bridge.o
+core_fseek                                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_ftell                                        build/core/gw_core_bridge.o
+core_fwrite                                       build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_get_SystemCoreClock                          build/core/gw_core_bridge.o
+core_get_darken_pixel_d                           build/core/gw_core_bridge.o
+core_get_ofw_is_mario                             build/core/gw_core_bridge.o
+core_getenv                                       build/core/gw_core_bridge.o
+core_gettimeofday                                 build/core/gw_core_bridge.o
+core_i18n_draw_text_line                          build/core/gw_core_bridge.o
+core_i18n_get_text_height                         build/core/gw_core_bridge.o
+core_i18n_get_text_width                          build/core/gw_core_bridge.o
+core_imlib_draw_image                             build/core/gw_core_bridge.o
+core_isalnum                                      build/core/gw_core_bridge.o
+core_isalpha                                      build/core/gw_core_bridge.o
+core_islower                                      build/core/gw_core_bridge.o
+core_isspace                                      build/core/gw_core_bridge.o
+core_isupper                                      build/core/gw_core_bridge.o
+core_isxdigit                                     build/core/gw_core_bridge.o
+core_itc_calloc                                   build/core/gw_core_bridge.o
+core_itc_get_free_size                            build/core/gw_core_bridge.o
+core_itc_init                                     build/core/gw_core_bridge.o
+core_itc_malloc                                   build/core/gw_core_bridge.o
+core_lcd_backlight_get                            build/core/gw_core_bridge.o
+core_lcd_backlight_off                            build/core/gw_core_bridge.o
+core_lcd_backlight_on                             build/core/gw_core_bridge.o
+core_lcd_backlight_set                            build/core/gw_core_bridge.o
+core_lcd_clear_active_buffer                      build/core/gw_core_bridge.o
+core_lcd_clear_buffers                            build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_lcd_clear_inactive_buffer                    build/core/gw_core_bridge.o
+core_lcd_clone                                    build/core/gw_core_bridge.o
+core_lcd_get_active_buffer                        build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_lcd_get_bonus_pool                           build/core/gw_core_bridge.o
+core_lcd_get_inactive_buffer                      build/core/gw_core_bridge.o
+core_lcd_get_mode                                 build/core/gw_core_bridge.o
+core_lcd_get_pixel_position                       build/core/gw_core_bridge.o
+core_lcd_is_swap_pending                          build/core/gw_core_bridge.o
+core_lcd_set_clut                                 build/core/gw_core_bridge.o
+core_lcd_set_refresh_rate                         build/core/gw_core_bridge.o
+core_lcd_setup_framebuffers                       build/core/gw_core_bridge.o
+core_lcd_sleep_while_swap_pending                 build/core/gw_core_bridge.o
+core_lcd_swap                                     build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_lcd_sync                                     build/core/gw_core_bridge.o
+core_lcd_wait_for_vblank                          build/core/gw_core_bridge.o
+core_localtime                                    build/core/gw_core_bridge.o
+core_log10                                        build/core/gw_core_bridge.o
+core_longjmp                                      build/core/gw_core_bridge.o
+core_lookup_data_in_flash                         build/core/gw_core_bridge.o
+core_lz4_get_file_size                            build/core/gw_core_bridge.o
+core_lz4_uncompress                               build/core/gw_core_bridge.o
+core_lzma_inflate                                 build/core/gw_core_bridge.o
+core_malloc                                       build/core/gw_core_bridge.o
+core_memchr                                       build/core/gw_core_bridge.o
+core_memcmp                                       build/core/gw_core_bridge.o
+core_odroid_audio_init                            build/core/gw_core_bridge.o
+core_odroid_audio_mute                            build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_odroid_audio_sample_rate_get                 build/core/gw_core_bridge.o
+core_odroid_audio_volume_get                      build/core/gw_core_bridge.o
+core_odroid_audio_volume_set                      build/core/gw_core_bridge.o
+core_odroid_display_get_backlight                 build/core/gw_core_bridge.o
+core_odroid_display_get_filter_mode               build/core/gw_core_bridge.o
+core_odroid_display_get_scaling_mode              build/core/gw_core_bridge.o
+core_odroid_display_set_backlight                 build/core/gw_core_bridge.o
+core_odroid_display_set_scaling_mode              build/core/gw_core_bridge.o
+core_odroid_input_read_battery                    build/core/gw_core_bridge.o
+core_odroid_input_read_gamepad                    build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_odroid_overlay_cache_file_in_flash           build/core/gw_core_bridge.o
+core_odroid_overlay_cache_file_in_flash_relocate  build/core/gw_core_bridge.o
+core_odroid_overlay_cache_file_in_ram             build/core/gw_core_bridge.o
+core_odroid_overlay_clock                         build/core/gw_core_bridge.o
+core_odroid_overlay_dialog                        build/core/gw_core_bridge.o
+core_odroid_overlay_draw_battery                  build/core/gw_core_bridge.o
+core_odroid_overlay_draw_fill_rect                build/core/gw_core_bridge.o
+core_odroid_overlay_draw_logo                     build/core/gw_core_bridge.o
+core_odroid_overlay_draw_progress_bar             build/core/gw_core_bridge.o
+core_odroid_overlay_draw_text                     build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_odroid_overlay_get_font_size                 build/core/gw_core_bridge.o
+core_odroid_overlay_get_font_width                build/core/gw_core_bridge.o
+core_odroid_sdcard_mkdir                          build/core/gw_core_bridge.o
+core_odroid_settings_ActiveGameGenieCodes_is_enabled build/core/gw_core_bridge.o
+core_odroid_settings_Palette_get                  build/core/gw_core_bridge.o
+core_odroid_settings_Palette_set                  build/core/gw_core_bridge.o
+core_odroid_settings_app_int32_get                build/core/gw_core_bridge.o
+core_odroid_settings_app_int32_set                build/core/gw_core_bridge.o
+core_odroid_settings_cpu_oc_level_get             build/core/gw_core_bridge.o
+core_odroid_system_emu_init                       build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_odroid_system_emu_load_state                 build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_odroid_system_get_app                        build/core/gw_core_bridge.o
+core_odroid_system_get_path                       build/core/gw_core_bridge.o
+core_odroid_system_init                           build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_odroid_system_switch_app                     build/core/gw_core_bridge.o
+core_pcm_attach                                   build/core/gw_core_bridge.o
+core_pcm_audio_enable                             build/core/gw_core_bridge.o
+core_pcm_audio_pos                                build/core/gw_core_bridge.o
+core_pcm_audio_set                                build/core/gw_core_bridge.o
+core_pcm_audio_setpos                             build/core/gw_core_bridge.o
+core_pow                                          build/core/gw_core_bridge.o
+core_printf                                       build/core/gw_core_bridge.o
+core_puts                                         build/core/gw_core_bridge.o
+core_qsort                                        build/core/gw_core_bridge.o
+core_ram_calloc                                   build/core/gw_core_bridge.o
+core_ram_get_free_size                            build/core/gw_core_bridge.o
+core_ram_init                                     build/core/gw_core_bridge.o
+core_ram_malloc                                   build/core/gw_core_bridge.o
+core_rand                                         build/core/gw_core_bridge.o
+core_realloc                                      build/core/gw_core_bridge.o
+core_remove                                       build/core/gw_core_bridge.o
+core_rewind                                       build/core/gw_core_bridge.o
+core_rg_basename                                  build/core/gw_core_bridge.o
+core_rg_dirname                                   build/core/gw_core_bridge.o
+core_rg_storage_copy_file_range_to_ram            build/core/gw_core_bridge.o
+core_rg_storage_delete                            build/core/gw_core_bridge.o
+core_rg_storage_exists                            build/core/gw_core_bridge.o
+core_rg_storage_get_adjacent_files                build/core/gw_core_bridge.o
+core_rg_storage_mkdir                             build/core/gw_core_bridge.o
+core_rg_storage_scandir                           build/core/gw_core_bridge.o
+core_rg_storage_stat                              build/core/gw_core_bridge.o
+core_sd_io_set_poll                               build/core/gw_core_bridge.o
+core_setjmp                                       build/core/gw_core_bridge.o
+core_snprintf                                     build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_sprintf                                      build/core/gw_core_bridge.o
+core_sqrtf                                        build/core/gw_core_bridge.o
+core_sscanf                                       build/core/gw_core_bridge.o
+core_store_data_abort                             build/core/gw_core_bridge.o
+core_store_data_append                            build/core/gw_core_bridge.o
+core_store_data_begin                             build/core/gw_core_bridge.o
+core_store_data_finish                            build/core/gw_core_bridge.o
+core_store_data_in_flash                          build/core/gw_core_bridge.o
+core_store_data_set_progress_cb                   build/core/gw_core_bridge.o
+core_strcasecmp                                   build/core/gw_core_bridge.o
+core_strcat                                       build/core/gw_core_bridge.o
+core_strchr                                       build/core/gw_core_bridge.o
+core_strcmp                                       build/core/gw_core_bridge.o
+                                                  build/core/gw_core_i18n.o
+core_strcpy                                       build/core/gw_core_bridge.o
+                                                  build/core/main.o
+core_strlen                                       build/core/gw_core_bridge.o
+                                                  build/core/gw_core_i18n.o
+core_strncasecmp                                  build/core/gw_core_bridge.o
+core_strncat                                      build/core/gw_core_bridge.o
+core_strncmp                                      build/core/gw_core_bridge.o
+                                                  build/core/gw_core_i18n.o
+core_strncpy                                      build/core/gw_core_bridge.o
+core_strrchr                                      build/core/gw_core_bridge.o
+core_strstr                                       build/core/gw_core_bridge.o
+core_strtod                                       build/core/gw_core_bridge.o
+core_strtol                                       build/core/gw_core_bridge.o
+core_strtoul                                      build/core/gw_core_bridge.o
+core_time                                         build/core/gw_core_bridge.o
+core_tolower                                      build/core/gw_core_bridge.o
+core_toupper                                      build/core/gw_core_bridge.o
+core_vfprintf                                     build/core/gw_core_bridge.o
+core_vprintf                                      build/core/gw_core_bridge.o
+core_vsnprintf                                    build/core/gw_core_bridge.o
+core_vsprintf                                     build/core/gw_core_bridge.o
+core_wdog_refresh                                 build/core/gw_core_bridge.o
+                                                  build/core/main.o
+exit                                              build/core/gw_core_bridge.o
+fputc                                             build/core/gw_core_bridge.o
+fputs                                             build/core/gw_core_bridge.o
+free                                              build/core/gw_core_bridge.o
+fwrite                                            build/core/gw_core_bridge.o
+getenv                                            build/core/gw_core_bridge.o
+gnw_core_entry                                    build/core/gw_core_entry.o
+gw_core_bridge_init                               build/core/gw_core_bridge.o
+                                                  build/core/main.o
+gw_i18n                                           build/core/gw_core_i18n.o
+malloc                                            build/core/gw_core_bridge.o
+memcmp                                            build/core/gw_core_bridge.o
+memcpy                                            build/core/gw_core_bridge.o
+                                                  build/core/main.o
+memmove                                           build/core/gw_core_bridge.o
+memset                                            build/core/gw_core_bridge.o
+                                                  build/core/main.o
+realloc                                           build/core/gw_core_bridge.o
+rewind                                            build/core/gw_core_bridge.o
+sprintf                                           build/core/gw_core_bridge.o
+strchr                                            build/core/gw_core_bridge.o
+strcmp                                            build/core/gw_core_bridge.o
+strlen                                            build/core/gw_core_bridge.o
+strncmp                                           build/core/gw_core_bridge.o
+strtok                                            build/core/gw_core_bridge.o
+strtoul                                           build/core/gw_core_bridge.o
