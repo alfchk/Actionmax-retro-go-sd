@@ -64,6 +64,11 @@ one for your system:
 The `.gwld` files are written to an `out` folder inside the `actionmax` folder. The
 program converts exactly as the script below does, and gives the same files.
 
+Keep the folder as Hypseus has it: each game's `.txt` file gives the path of its
+videos, sometimes in a subfolder (`38ambushalley/video_38ambushalley.m2v`). A video
+that is not where its `.txt` says is skipped, and the converter warns about it at the
+end: move it there, delete the incomplete `.gwld` from `out` and run it again.
+
 **Android:** install [Termux](https://termux.dev) (from F-Droid), then in Termux:
 `pkg install python ffmpeg`, `termux-setup-storage`, and run the script as below on
 the folder in your phone's storage (e.g. `python actionmax_tool.py

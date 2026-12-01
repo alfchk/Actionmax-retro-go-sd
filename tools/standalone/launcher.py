@@ -59,6 +59,25 @@ def ask_folder():
         print("That is not a folder. Try again:")
 
 
+class MissingVideos:
+    """Passes the script's output through, noting the videos it reports as not found."""
+    MARK = "but not found: "
+
+    def __init__(self, out):
+        self.out, self.missing, self.line = out, [], ""
+
+    def write(self, text):
+        self.line += text
+        while "\n" in self.line:
+            done, self.line = self.line.split("\n", 1)
+            if self.MARK in done:
+                self.missing.append(done.split(self.MARK, 1)[1].strip())
+        return self.out.write(text)
+
+    def flush(self):
+        self.out.flush()
+
+
 def main():
     use_bundled_ffmpeg()
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
@@ -76,8 +95,22 @@ def main():
     os.chdir(folder)                             # out/ goes inside the actionmax folder
     print(f"Converting the games in {folder}\n")
     sys.argv = [sys.argv[0], folder]
-    actionmax_tool.main()
+    watch = MissingVideos(sys.stdout)
+    sys.stdout = watch
+    try:
+        actionmax_tool.main()
+    finally:
+        sys.stdout = watch.out
     print(f"\nThe .gwld files are in {os.path.join(folder, actionmax_tool.OUT_DIR)}")
+    if watch.missing:
+        # (the usual cause: files taken out of their subfolder; the .txt gives the path)
+        print("\nWARNING: some videos were not found, so those games are incomplete:")
+        for m in watch.missing:
+            print(f"   {m}")
+        print("Each video must be where the game's .txt file says, relative to the actionmax")
+        print("folder (e.g. 38ambushalley/video_38ambushalley.m2v goes in a 38ambushalley")
+        print("subfolder), as in the Hypseus layout. Move them there, delete the incomplete")
+        print(".gwld files from \"out\" and run the converter again.")
 
 
 if __name__ == "__main__":
