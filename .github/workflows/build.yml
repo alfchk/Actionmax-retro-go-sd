@@ -1,0 +1,60 @@
+# Builds the core (actionmax.bin) with the SDK's builder image, as the README does, on
+# every push and pull request, and keeps it as an artifact.
+#
+# For a tag (v1.0.1, v1.1.0...): it also builds the standalone converters
+# (converter.yml) and makes the GitHub release of that tag with actionmax.bin and the 5
+# converters attached. So a release is just:
+#
+#   git tag v1.0.1 && git push origin v1.0.1
+#
+# (A release made by hand on GitHub works too: the tag's push builds everything and
+# attaches it to that release.)
+name: Build core
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build actionmax.bin
+        run: |
+          chmod -R a+rwX .        # (the builder image runs as its own user)
+          docker run --rm -v "$PWD:/opt/workdir" -w /opt/workdir \
+            sylverb/retro-go-sd-builder:v1.5 make -j4 PROJECT_KIND=core
+          ls -la actionmax.bin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actionmax-core
+          path: actionmax.bin
+          if-no-files-found: error
+
+  converter:
+    if: startsWith(github.ref, 'refs/tags/')
+    uses: ./.github/workflows/converter.yml
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [core, converter]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: actionmax-*
+          path: release
+          merge-multiple: true
+
+      - run: ls -la release
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: release/*

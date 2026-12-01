@@ -54,7 +54,7 @@ def find_file(d, name):
         return p
     folder, base = os.path.split(p)
     try:
-        for f in os.listdir(folder):
+        for f in os.listdir(folder or "."):   # ("" when the file is in the current folder)
             if f.lower() == base.lower():
                 return os.path.join(folder, f)
     except OSError:
