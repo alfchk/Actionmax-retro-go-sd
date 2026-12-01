@@ -1,0 +1,105 @@
+# Action Max core for Game & Watch (retro-go SD)
+
+Plays the 5 Action Max VHS light-gun games (Worlds of Wonder, 1987) on the
+Game & Watch with the retro-go SD firmware. The D-pad replaces the light gun.
+
+## Games
+
+All 5 games have been tested on the console and work well:
+
+- 38 Ambush Alley
+- Blue Thunder
+- Hydrosub 2021
+- The Rescue of Pops Ghostly
+- Sonic Fury
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `src/main.c` | the core (logos in `src/assets`) |
+| `actionmax.bin` | ready-made core, copy it to `/cores/` on the SD card |
+| `tools/actionmax_tool.py` | video converter (`python actionmax_tool.py --help`) |
+
+## 1. What you need
+
+- The Action Max videos in the Daphne / Hypseus layout (for example the
+  `actionmax` folder of hypseus_singe_data): one framefile per game
+  (`38ambushalley.txt`, `bluethunder.txt`, `hydrosub2021.txt`,
+  `popsghostly.txt`, `sonicfury.txt`) plus the `.m2v` videos and `.ogg`
+  sound files listed in them.
+- Python 3
+- ffmpeg and ffprobe in the PATH
+
+## 2. Converting the videos (required)
+
+The original `.m2v`/`.ogg` files cannot be played as they are: the Game & Watch
+is far too slow to decode MPEG-2. Each game must be converted once into a
+single `.gwld` file.
+
+Put `actionmax_tool.py` in the `actionmax` folder and run:
+
+```
+python actionmax_tool.py
+```
+
+or point it at the folder:
+
+```
+python actionmax_tool.py path\to\actionmax
+```
+
+The `.gwld` files are written to the `out` folder, one per game, named after
+the game (e.g. `out/Sonic Fury.gwld`). Games already in `out` are skipped;
+delete a file to convert it again.
+
+What the conversion does, for each game:
+
+- reads the framefile and joins its clips in disc-frame order (the Action Max
+  intro is kept, the Singe menu video `video_menu` is not);
+- video: raw 525-line disc captures (height 520 or more) are deinterlaced and
+  cropped to the 480 visible lines; everything is resampled to 24 frames per
+  second and scaled to 320x240 (the Game & Watch screen);
+- each frame is stored as a JPEG image (quality 6);
+- sound: the `.ogg` with the same name as the clip (or the video's own
+  soundtrack if there is none), mono, 22050 Hz, 16-bit, cut into one block per
+  frame (919 samples) and stored next to its image;
+- everything goes into one `.gwld` file (header + frame offset table +
+  image/sound blocks), so the core reads one block per frame.
+
+A game takes several minutes to convert and a few hundred MB on the SD card.
+
+## 3. Installing on the SD card
+
+| File | Destination |
+|---|---|
+| `actionmax.bin` | `/cores/` |
+| `<game>.gwld` | `/roms/actionmax/` |
+
+`.gwld` files made earlier with the laserdisc core's converter work as they
+are: just move them to `/roms/actionmax/`.
+
+## 4. Controls
+
+| Button | Action |
+|---|---|
+| D-pad | move the crosshair (it speeds up when held) |
+| A or B | fire |
+| START | pause / resume |
+| SELECT | hold 2 seconds to restart the tape |
+
+As on the real Action Max, a shot only counts while the sensor light in the
+bottom right of the picture is lit, and only if the crosshair is on the bright
+target spot. The crosshair flashes green on a hit (with a beep) and red on a
+miss. The top line shows hits, shots and accuracy (`TOUCHES` = hits,
+`TIRS` = shots). At the end of the tape, hold SELECT 2 seconds to play again.
+
+## 5. Building the core
+
+With Docker:
+
+```
+docker run --rm -v "%cd%:/opt/workdir" -w /opt/workdir sylverb/retro-go-sd-builder:v1.5 make -j4 PROJECT_KIND=core
+```
+
+This produces `actionmax.bin`.
