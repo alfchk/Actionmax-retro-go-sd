@@ -45,10 +45,21 @@ def clean_path(text):
     return os.path.expanduser(p)
 
 
+LAYOUT = """\
+    actionmax/                        <- this folder
+    |-- 38ambushalley.txt             (one .txt per game: 38ambushalley, bluethunder,
+    |-- video_actionmaxintro.m2v       hydrosub2021, popsghostly, sonicfury)
+    |-- video_actionmaxintro.ogg
+    `-- 38ambushalley/
+        |-- video_38ambushalley.m2v   (each video where its game's .txt says)
+        `-- video_38ambushalley.ogg"""
+
+
 def ask_folder():
     print("Action Max converter for the Game & Watch (retro-go SD)\n")
-    print("Drag your \"actionmax\" folder (Daphne / Hypseus layout) into this window")
-    print("and press Enter, or type its path:")
+    print("Drag your \"actionmax\" folder into this window and press Enter, or type")
+    print("its path. It is the folder with the games' .txt files, as Hypseus has it:\n")
+    print(LAYOUT + "\n")
     while True:
         try:
             p = clean_path(input("> "))
@@ -91,6 +102,20 @@ def main():
     folder = os.path.abspath(folder)
     if not os.path.isdir(folder):
         print(f"ERROR: folder not found: {folder}")
+        return
+    txts = [g + ".txt" for g, _ in actionmax_tool.GAMES]
+    if not any(actionmax_tool.find_file(folder, t) for t in txts):
+        # (a game's own subfolder given instead, or the files one level further down)
+        near = [os.path.join(r, f) for r, _, fs in os.walk(folder) for f in fs if f.lower() in txts]
+        up = [t for t in txts if actionmax_tool.find_file(os.path.dirname(folder), t)]
+        print(f"No game .txt file (38ambushalley.txt, bluethunder.txt...) in {folder}.\n")
+        if up:
+            print(f"It is in the folder above: give {os.path.dirname(folder)} instead.")
+        elif near:
+            print("Found in a subfolder: " + ", ".join(near))
+            print(f"The .txt files go directly in {folder}, not in a game's subfolder: move them")
+            print("up, and leave each video where its .txt says, like this:")
+        print("\n" + LAYOUT)
         return
     os.chdir(folder)                             # out/ goes inside the actionmax folder
     print(f"Converting the games in {folder}\n")
