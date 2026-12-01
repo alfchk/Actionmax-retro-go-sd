@@ -103,3 +103,15 @@ docker run --rm -v "%cd%:/opt/workdir" -w /opt/workdir sylverb/retro-go-sd-build
 ```
 
 This produces `actionmax.bin`.
+
+## 6. Releases
+
+GitHub builds the core: `.github/workflows/build.yml` builds `actionmax.bin` on every
+push and pull request. To publish a version, push a tag:
+
+```
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+and the release of that tag is created with `actionmax.bin` attached.
