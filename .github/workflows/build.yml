@@ -1,12 +1,13 @@
 # Builds the core (actionmax.bin) with the SDK's builder image, as the README does, on
 # every push and pull request, and keeps it as an artifact.
 #
-# For a tag (v1.0.1, v1.1.0...) it also makes the GitHub release of that tag with
-# actionmax.bin attached. So a release is just:
+# For a tag (v1.0.1, v1.1.0...): it also builds the standalone converters
+# (converter.yml) and makes the GitHub release of that tag with actionmax.bin and the 5
+# converters attached. So a release is just:
 #
 #   git tag v1.0.1 && git push origin v1.0.1
 #
-# (A release made by hand on GitHub works too: the tag's push builds actionmax.bin and
+# (A release made by hand on GitHub works too: the tag's push builds everything and
 # attaches it to that release.)
 name: Build core
 
@@ -37,9 +38,13 @@ jobs:
           path: actionmax.bin
           if-no-files-found: error
 
+  converter:
+    if: startsWith(github.ref, 'refs/tags/')
+    uses: ./.github/workflows/converter.yml
+
   release:
     if: startsWith(github.ref, 'refs/tags/')
-    needs: [core]
+    needs: [core, converter]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

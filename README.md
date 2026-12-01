@@ -20,6 +20,7 @@ All 5 games have been tested on the console and work well:
 | `src/main.c` | the core (logos in `src/assets`) |
 | `actionmax.bin` | ready-made core, copy it to `/cores/` on the SD card |
 | `tools/actionmax_tool.py` | video converter (`python actionmax_tool.py --help`) |
+| `tools/standalone/` | the standalone converter (the script + ffmpeg in one program), built by `.github/workflows/converter.yml` |
 
 ## 1. What you need
 
@@ -28,14 +29,51 @@ All 5 games have been tested on the console and work well:
   (`38ambushalley.txt`, `bluethunder.txt`, `hydrosub2021.txt`,
   `popsghostly.txt`, `sonicfury.txt`) plus the `.m2v` videos and `.ogg`
   sound files listed in them.
-- Python 3
-- ffmpeg and ffprobe in the PATH
+- Either the standalone converter from the releases (nothing to install, see below),
+  or Python 3 with ffmpeg and ffprobe in the PATH to run the script.
 
 ## 2. Converting the videos (required)
 
 The original `.m2v`/`.ogg` files cannot be played as they are: the Game & Watch
 is far too slow to decode MPEG-2. Each game must be converted once into a
 single `.gwld` file.
+
+### The easy way: the standalone converter
+
+Each release has the converter as a single program, with everything it needs inside
+(the same script and a small ffmpeg): no Python, no ffmpeg to install. Download the
+one for your system:
+
+| System | File |
+|---|---|
+| Windows (also Windows on ARM) | `actionmax-converter-windows-x64.exe` |
+| macOS, Apple Silicon (M1 and later) | `actionmax-converter-macos-arm64` |
+| macOS, Intel | `actionmax-converter-macos-x64` |
+| Linux x64 (also Chromebooks in Linux mode) | `actionmax-converter-linux-x64` |
+| Linux ARM64 (Raspberry Pi 4/5, ARM Chromebooks) | `actionmax-converter-linux-arm64` |
+
+- **Windows:** drag the `actionmax` folder onto the `.exe`. Windows may warn that the
+  program is unknown (it is not signed): click *More info*, then *Run anyway*.
+- **macOS:** the first time, right-click the file and choose *Open* (it is not
+  signed, so a double-click is refused). It opens in Terminal: drag the `actionmax`
+  folder into the window and press Enter.
+- **Linux:** make it executable (`chmod +x actionmax-converter-linux-*`), run it, then
+  drag the `actionmax` folder into the terminal (or type its path) and press Enter.
+  You can also give the folder on the command line.
+
+The `.gwld` files are written to an `out` folder inside the `actionmax` folder. The
+program converts exactly as the script below does, and gives the same files.
+
+**Android:** install [Termux](https://termux.dev) (from F-Droid), then in Termux:
+`pkg install python ffmpeg`, `termux-setup-storage`, and run the script as below on
+the folder in your phone's storage (e.g. `python actionmax_tool.py
+~/storage/shared/actionmax`). It is much slower than on a computer.
+
+The program contains ffmpeg (https://ffmpeg.org), built from its source
+(`FFmpeg/FFmpeg`, the tag in the workflow) under the LGPL 2.1; its licence is
+included in the program and the build script is `tools/standalone/build_ffmpeg.sh`.
+
+### With Python and ffmpeg: the script
 
 Put `actionmax_tool.py` in the `actionmax` folder and run:
 
@@ -106,7 +144,7 @@ This produces `actionmax.bin`.
 
 ## 6. Releases
 
-GitHub builds the core: `.github/workflows/build.yml` builds `actionmax.bin` on every
+GitHub builds everything. `.github/workflows/build.yml` builds `actionmax.bin` on every
 push and pull request. To publish a version, push a tag:
 
 ```
@@ -114,4 +152,5 @@ git tag v1.0.1
 git push origin v1.0.1
 ```
 
-and the release of that tag is created with `actionmax.bin` attached.
+and the release of that tag is created with `actionmax.bin` and the 5 standalone
+converters attached (`.github/workflows/converter.yml` builds and checks them first).

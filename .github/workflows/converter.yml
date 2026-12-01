@@ -1,0 +1,139 @@
+# Standalone video converter: actionmax_tool.py + a small ffmpeg in one program, for
+# people without Python or ffmpeg. One file per system:
+#
+#   actionmax-converter-windows-x64.exe   (also runs on Windows on ARM, emulated)
+#   actionmax-converter-macos-arm64       (Apple Silicon)
+#   actionmax-converter-macos-x64         (Intel Macs)
+#   actionmax-converter-linux-x64
+#   actionmax-converter-linux-arm64       (Raspberry Pi 4/5, ARM Chromebooks...)
+#
+# Each is built on its own system: ffmpeg + ffprobe from source with only what the
+# script uses (tools/standalone/build_ffmpeg.sh, LGPL, nothing external linked), then
+# PyInstaller around tools/standalone/launcher.py, which runs the script unchanged.
+# Before anything is published, each program converts a synthetic actionmax folder
+# (tools/standalone/make_test_data.py) and its .gwld files must be byte for byte the
+# ones the script makes with the same ffmpeg (tools/standalone/check.py).
+#
+# For a tag, build.yml runs this and attaches the 5 files to the release it makes; a
+# release published by hand gets them attached here. On a pull request, a push that
+# touches the converter, or by hand, they are only built and checked (and kept as the
+# run's artifacts).
+name: Converter
+
+on:
+  workflow_call:          # (from build.yml, for a tag: its release job attaches the files)
+  release:
+    types: [published]
+  workflow_dispatch:
+  pull_request:
+    paths: ["tools/**", ".github/workflows/converter.yml"]
+  push:
+    branches: [main, master]
+    paths: ["tools/**", ".github/workflows/converter.yml"]
+
+permissions:
+  contents: write
+
+env:
+  FFMPEG_TAG: n7.1
+
+jobs:
+  test-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python3 tools/standalone/make_test_data.py ffmpeg test-data/actionmax
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-data
+          path: test-data
+
+  build:
+    needs: test-data
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows-x64, os: windows-latest }
+          - { name: macos-arm64, os: macos-15 }
+          - { name: macos-x64,   os: macos-15-intel }
+          - { name: linux-x64,   os: ubuntu-22.04 }
+          - { name: linux-arm64, os: ubuntu-22.04-arm }
+    runs-on: ${{ matrix.os }}
+    env:
+      OUT: actionmax-converter-${{ matrix.name }}
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get ffmpeg ${{ env.FFMPEG_TAG }}
+        shell: bash
+        run: git clone -q --depth 1 --branch "$FFMPEG_TAG" https://github.com/FFmpeg/FFmpeg "$RUNNER_TEMP/ffmpeg-src"
+
+      - name: Build tools (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm
+      - name: Build tools (macOS)
+        if: runner.os == 'macOS'
+        run: brew install nasm
+      - name: Build tools (Windows, MSYS2)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          install: make nasm diffutils mingw-w64-x86_64-gcc
+
+      - name: Build ffmpeg (Linux, macOS)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          BUILD_DIR="$RUNNER_TEMP/ffmpeg-build" tools/standalone/build_ffmpeg.sh "$RUNNER_TEMP/ffmpeg-src" "$RUNNER_TEMP/ffmpeg"
+          strip "$RUNNER_TEMP/ffmpeg/bin/ffmpeg" "$RUNNER_TEMP/ffmpeg/bin/ffprobe"
+          echo "FFBIN=$RUNNER_TEMP/ffmpeg/bin" >> "$GITHUB_ENV"
+      - name: Build ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          src=$(cygpath -u "$RUNNER_TEMP")/ffmpeg-src; inst=$(cygpath -u "$RUNNER_TEMP")/ffmpeg
+          BUILD_DIR=$(cygpath -u "$RUNNER_TEMP")/ffmpeg-build tools/standalone/build_ffmpeg.sh "$src" "$inst"
+          strip "$inst/bin/ffmpeg.exe" "$inst/bin/ffprobe.exe"
+          echo "FFBIN=$(cygpath -w "$inst/bin")" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Package with PyInstaller
+        shell: bash
+        run: |
+          python -m pip install -q pyinstaller==6.11.1
+          ext=""; [ "$RUNNER_OS" = Windows ] && ext=".exe"
+          cp "$RUNNER_TEMP/ffmpeg-src/COPYING.LGPLv2.1" ffmpeg-LICENSE.txt
+          python -m PyInstaller --onefile --noconfirm --clean --name "$OUT" --paths tools \
+            --add-binary "$FFBIN/ffmpeg$ext:ffmpeg" --add-binary "$FFBIN/ffprobe$ext:ffmpeg" \
+            --add-data "ffmpeg-LICENSE.txt:ffmpeg" tools/standalone/launcher.py
+          ls -la dist
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-data
+          path: test-data
+
+      - name: Check it against the script
+        shell: bash
+        run: |
+          ext=""; [ "$RUNNER_OS" = Windows ] && ext=".exe"
+          python tools/standalone/check.py "dist/$OUT$ext" "$FFBIN" test-data/actionmax
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.OUT }}
+          path: dist/*
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/* --clobber
