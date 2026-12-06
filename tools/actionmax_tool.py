@@ -1,9 +1,14 @@
 """
 actionmax_tool.py - video converter for the Game & Watch Action Max core.
 
-Converts the 5 Action Max tapes (Worlds of Wonder, 1987):
-    38 Ambush Alley, Blue Thunder, Hydrosub 2021,
-    The Rescue of Pops Ghostly, Sonic Fury
+Converts, and only converts, the games of the Action Max core:
+  - the 5 Action Max tapes (Worlds of Wonder, 1987):
+        38 Ambush Alley, Blue Thunder, Hydrosub 2021,
+        The Rescue of Pops Ghostly, Sonic Fury
+  - Captain Power and the Soldiers of the Future (Mattel, 1987): the 5 tapes
+        (cpower1-4, cpowergh), Singe 2 versions by Widge
+  - Video Driver (View-Master, 1988): the 6 tapes
+        (calichase, halahara, patrolman, pursuit, roadracer, seaside), Singe 2 versions by Widge
 
 USAGE
     python actionmax_tool.py [folder]
@@ -22,12 +27,22 @@ USAGE
         out/Sonic Fury.gwld
 
     The Action Max intro is kept, the Singe menu video (video_menu.m2v) is not.
+
+    Captain Power / Video Driver: the folder (or one of its sub-folders) must hold the
+    game as distributed for Hypseus Singe: the framefiles (cpower1.txt ... / calichase.txt ...),
+    the video folder and the scripts (captainpower.zip / videodriver.zip, or unzipped).
+    Each tape gives 4 files in "out":
+        <title>.gwld (video)  <title>.gwli (index)  <title>.gwlp (Singe pack)  <title>.txt (id)
+    This part uses gwld_tool.py, luabc.py and luac_gw.exe (from the laserdisc core),
+    which must be next to actionmax_tool.py.
+
     Existing files in "out" are skipped (delete them to convert again).
 
-    Copy the .gwld files to /roms/actionmax/ on the SD card.
+    Copy everything from "out" to /roms/actionmax/ on the SD card.
 
 REQUIREMENTS
     Python 3, ffmpeg and ffprobe in the PATH.
+    Captain Power / Video Driver: also numpy and Pillow (pip install numpy pillow).
 """
 import os, shutil, struct, subprocess, sys
 
@@ -45,6 +60,10 @@ GAMES = [   # framefile name (without .txt), output name
     ("sonicfury", "Sonic Fury"),
 ]
 SKIP_CLIPS = ("video_menu",)
+SINGE_TAPES = {   # framefile name (without .txt) of the Singe games (Captain Power, Video Driver)
+    "cpower1", "cpower2", "cpower3", "cpower4", "cpowergh",
+    "calichase", "halahara", "patrolman", "pursuit", "roadracer", "seaside",
+}
 
 
 def find_file(d, name):
@@ -163,6 +182,88 @@ def convert(clips, out_path):
     return nf
 
 
+def tape_title(d, fn, game):
+    """'Captain Power (Skill 1) Future Force Training', 'Video Driver - California Chase':
+    the tape title is the singeSetGameName of its script (<framefile>.singe)."""
+    import re
+    stem = os.path.splitext(fn)[0]
+    sub = stem
+    for r, _, fs in os.walk(d):
+        sp = next((os.path.join(r, f) for f in fs if f.lower() == stem.lower() + ".singe"), None)
+        if sp:
+            m = re.search(rb'^\s*singeSetGameName\(\s*"([^"]+)"', open(sp, "rb").read(), re.M)
+            if m:
+                name = m.group(1).decode("latin1").strip()
+                sub = name.split(":", 1)[1].strip() if ":" in name else name
+            break
+    sub = re.sub(r'[<>:"/\|?*]', "", sub).strip() or stem
+    m = re.fullmatch(r"cpower(\d)", stem.lower())
+    if m:
+        return f"{game} (Skill {m.group(1)}) {sub}"
+    return f"{game} - {sub}"
+
+
+def convert_singe(src):
+    """Captain Power / Video Driver: video + index + Singe pack, made by gwld_tool.py."""
+    found = []
+    for r, ds, fs in os.walk(src):
+        ds[:] = [d for d in ds if d != OUT_DIR and not d.startswith("_")]
+        for fn in sorted(fs):
+            if fn.lower().endswith(".txt") and os.path.splitext(fn)[0].lower() in SINGE_TAPES:
+                found.append((r, fn))
+    if not found:
+        return 0
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        import gwld_tool as gt
+    except ImportError:
+        print("Captain Power / Video Driver: gwld_tool.py (and luabc.py, luac_gw.exe) must be next to "
+              "actionmax_tool.py")
+        return 0
+    out = os.path.abspath(OUT_DIR)
+    gt.OUT_DIR = out
+    # the game is known from the framefile name, whatever the folder is called
+    ident = gt.identify
+    def identify(path):
+        stem = os.path.splitext(os.path.basename(path))[0].lower()
+        if stem in SINGE_TAPES:
+            return ("captainpower", "Captain Power") if stem.startswith("cpower") else ("videodriver", "Video Driver")
+        return ident(path)
+    gt.identify = identify
+    rep = gt.Report()
+    done = 0
+    for r, fn in found:
+        p = os.path.join(r, fn)
+        missing = []
+        cs = gt.parse_ff(p, missing)
+        gid, tit = gt.identify(p)
+        if gid not in ("captainpower", "videodriver"):
+            continue
+        if not cs:
+            print(f"{fn}: video(s) not found: " + ", ".join(os.path.basename(m) for m in missing[:4]))
+            continue
+        vids = frozenset(os.path.normcase(os.path.abspath(vp)) for _, vp in cs)
+        gt.local_singe_entry([vp for _, vp in cs])      # unzips the scripts: the tape title is in them
+        tit = tape_title(r, fn, tit)
+        g = rep.game(tit, gid, f"framefile {p}")
+        if os.path.exists(os.path.join(out, tit + ".gwld")) and os.path.exists(os.path.join(out, tit + ".gwlp")):
+            print(f"{tit}: already in {OUT_DIR}, skipped")
+            continue
+        print(f"{tit}: {len(cs)} clip(s)")
+        gt.convert_game(cs, gid, tit, g)
+        if g["status"] == "error":
+            print(f"   FAILED: " + "; ".join(g.get("notes", [])[-2:]))
+            continue
+        if gt.auto_singe_pack(gid, tit, os.path.splitext(fn)[0], cs, g, out_dir=out):
+            done += 1
+        else:
+            print(f"   {tit}: Singe pack NOT made (scripts not found next to the video?): "
+                  "the tape would only play as a film")
+    return done
+
+
 def main():
     if "-h" in sys.argv or "--help" in sys.argv:
         print(__doc__)
@@ -181,7 +282,6 @@ def main():
         ff = find_file(src, gid + ".txt")
         out_path = os.path.join(OUT_DIR, title + ".gwld")
         if not ff:
-            print(f"{title}: {gid}.txt not found in {os.path.abspath(src)}")
             continue
         if os.path.exists(out_path):
             print(f"{title}: already in {OUT_DIR}, skipped")
@@ -201,7 +301,11 @@ def main():
             print(f"   FAILED: {e}")
         finally:
             shutil.rmtree(TMP_DIR, ignore_errors=True)
-    print(f"\n{done} game(s) converted. Copy the .gwld files from \"{OUT_DIR}\" to /roms/actionmax/ on the SD card.")
+    done += convert_singe(src)
+    if not done:
+        print("Nothing converted: no Action Max framefile (38ambushalley.txt, ...), Captain Power "
+              "(cpower1.txt, ...) or Video Driver (calichase.txt, ...) found in " + os.path.abspath(src))
+    print(f"\n{done} game(s) converted. Copy the files from \"{OUT_DIR}\" to /roms/actionmax/ on the SD card.")
 
 
 if __name__ == "__main__":

@@ -19,11 +19,22 @@ PROJECT_KIND ?= core
 
 CORE_NAME  := actionmax
 CORE_ENTRY := app_main
+CORE_LDSCRIPT := actionmax.ld
 
+# src/main.c chooses: Action Max tape (src/actionmax.c) or Singe game with a .gwlp pack
+# (Captain Power, Video Driver) played by the laserdisc core's Singe engine (src/ld/,
+# copied by scripts/sync_laserdisc.py).
 CORE_C_SOURCES := \
-src/main.c
+src/main.c \
+src/actionmax.c \
+src/ld/ld_main.c \
+src/ld/rom_stub.c \
+src/ld/singe/singe.c \
+src/ld/singe/gw_singe_lib.c \
+src/ld/singe/tlsf.c \
+$(sort $(wildcard src/ld/singe/lua/*.c))
 
-CORE_C_INCLUDES :=
+CORE_C_INCLUDES := -Isrc/ld -Isrc/ld/singe -Isrc/ld/singe/lua
 
 # Relative path so Docker bind-mounts work (do NOT use $(abspath) — it
 # bakes the host path into Make prerequisites / .d files). Do not name
@@ -67,6 +78,7 @@ ifeq ($(PROJECT_KIND),core)
 # sit before cheat_* — CHEAT_CODES alone with COVERFLOW=0 misaligns pointers.
 # MAX_CHEAT_CODES mirrors Makefile.common's release default.
 CORE_C_DEFS := \
+-include src/ld/singe/gw_lua_compat.h \
 -DPROJECT_KIND_CORE=1 \
 -DCOVERFLOW=1 \
 -DCHEAT_CODES=1 \

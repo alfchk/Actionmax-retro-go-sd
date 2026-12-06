@@ -1,85 +1,105 @@
-# Action Max core for Game & Watch (retro-go SD)
+# Action Max core for Game & Watch Retro-Go SD
 
-Plays the 5 Action Max VHS light-gun games (Worlds of Wonder, 1987) on the
-Game & Watch with the retro-go SD firmware. The D-pad replaces the light gun.
+A dynamic core for [Game & Watch Retro-Go SD](https://github.com/sylverb/game-and-watch-retro-go-sd)
+that plays the **VHS interactive games** of the late 1980s on the Nintendo Game & Watch:
 
-## Games
+- the 5 **Action Max** light-gun tapes (Worlds of Wonder, 1987): the D-pad replaces the light gun;
+- the 5 **Captain Power and the Soldiers of the Future** tapes (Mattel, 1987) and the 6 **Video Driver**
+  tapes (View-Master, 1988), through their **Singe** versions (tape video + Lua script) by Widge,
+  played by the Singe engine of the [laserdisc core](https://github.com/alfchk/Laserdisc-retro-go-sd).
 
-All 5 games have been tested on the console and work well:
+Videos are re-encoded on a PC to 320×240 / 24 fps with `tools/actionmax_tool.py` into one `.gwld`
+file per tape. **No videos are provided**: you need your own copies of the games.
 
-- 38 Ambush Alley
-- Blue Thunder
-- Hydrosub 2021
-- The Rescue of Pops Ghostly
-- Sonic Fury
+---
 
-## Contents
+## Game status
 
-| Path | What it is |
+| Game | Year | Publisher | Framefile | Status | Controls |
+|---|---|---|---|---|---|
+| 38 Ambush Alley | 1987 | Worlds of Wonder | `38ambushalley.txt` | ✅ Playable | D-pad aim, A/B fire |
+| Blue Thunder | 1987 | Worlds of Wonder | `bluethunder.txt` | ✅ Playable | D-pad aim, A/B fire |
+| Hydrosub 2021 | 1987 | Worlds of Wonder | `hydrosub2021.txt` | ✅ Playable | D-pad aim, A/B fire |
+| The Rescue of Pops Ghostly | 1987 | Worlds of Wonder | `popsghostly.txt` | ✅ Playable | D-pad aim, A/B fire |
+| Sonic Fury | 1987 | Worlds of Wonder | `sonicfury.txt` | ✅ Playable | D-pad aim, A/B fire |
+| Captain Power (Skill 1) Future Force Training | 1987 | Mattel | `cpower1.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 2) Bio-Dread Strike Mission | 1987 | Mattel | `cpower2.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 3) Raid on Volcania | 1987 | Mattel | `cpower3.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 4) Lord Dread Strikes Back | 1987 | Mattel | `cpower4.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power - Greatest Hits | 1987 | Mattel | `cpowergh.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Video Driver - California Chase | 1988 | View-Master | `calichase.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Halahara Touring | 1988 | View-Master | `halahara.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - I am a Patrolman | 1988 | View-Master | `patrolman.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Police Pursuit | 1988 | View-Master | `pursuit.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Road Racer | 1988 | View-Master | `roadracer.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Seaside Drive | 1988 | View-Master | `seaside.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+
+✅ tested on the console, works well · 🚧 works on the PC test bench, being tested on the console
+
+---
+
+## Installation
+
+1. Use the Retro-Go SD firmware **v2.0 or later** (dynamic cores).
+2. Copy `actionmax.bin` to `/cores/` on the SD card. The launcher shows an **Action Max** tab
+   listing `/roms/actionmax/*.gwld`.
+3. Convert your games (below) and copy everything from the `out` folder to `/roms/actionmax/`.
+
+SD card layout:
+
+```
+/cores/actionmax.bin
+/roms/actionmax/Title.gwld      converted video
+/roms/actionmax/Title.gwli      clip index            (Captain Power / Video Driver)
+/roms/actionmax/Title.gwlp      Singe pack            (Captain Power / Video Driver)
+/roms/actionmax/Title.txt       game identifier       (Captain Power / Video Driver)
+/covers/actionmax/Title.img     menu cover (optional)
+```
+
+A `.gwld` alone is played as an Action Max tape; a `.gwld` with a `.gwlp` of the same name
+is played as a Singe game.
+
+---
+
+## Converting the games (`tools/`)
+
+| File | What it is |
 |---|---|
-| `src/main.c` | the core (logos in `src/assets`) |
-| `actionmax.bin` | ready-made core, copy it to `/cores/` on the SD card |
-| `tools/actionmax_tool.py` | video converter (`python actionmax_tool.py --help`) |
+| `actionmax_tool.py` | the converter: Action Max, Captain Power and Video Driver only |
+| `gwld_tool.py`, `luabc.py`, `luac_gw.exe` | from the laserdisc core, used for the Singe packs of Captain Power / Video Driver |
 
-## 1. What you need
-
-- The Action Max videos in the Daphne / Hypseus layout (for example the
-  `actionmax` folder of hypseus_singe_data): one framefile per game
-  (`38ambushalley.txt`, `bluethunder.txt`, `hydrosub2021.txt`,
-  `popsghostly.txt`, `sonicfury.txt`) plus the `.m2v` videos and `.ogg`
-  sound files listed in them.
-- Python 3
-- ffmpeg and ffprobe in the PATH
-
-## 2. Converting the videos (required)
-
-The original `.m2v`/`.ogg` files cannot be played as they are: the Game & Watch
-is far too slow to decode MPEG-2. Each game must be converted once into a
-single `.gwld` file.
-
-Put `actionmax_tool.py` in the `actionmax` folder and run:
+Requirements: Python 3, `ffmpeg` and `ffprobe` in the PATH; for Captain Power / Video Driver also
+`pip install numpy pillow`. Keep the four files of `tools/` together.
 
 ```
-python actionmax_tool.py
+python actionmax_tool.py path\to\folder
 ```
 
-or point it at the folder:
+The folder (and its sub-folders) is searched for:
 
-```
-python actionmax_tool.py path\to\actionmax
-```
+- **Action Max**: the Daphne / Hypseus layout (for example the `actionmax` folder of
+  [hypseus_singe_data](https://github.com/DirtBagXon/hypseus_singe_data)): one framefile per game
+  (`38ambushalley.txt`, …) plus the `.m2v` videos and `.ogg` sounds it lists. The Action Max intro is
+  kept, the Singe menu video (`video_menu`) is not.
+- **Captain Power / Video Driver**: the games as distributed for Hypseus Singe: framefiles
+  (`cpower1.txt` … `cpowergh.txt`, `calichase.txt` … `seaside.txt`), the `video` folder and the
+  scripts (`captainpower.zip` / `videodriver.zip`, or unzipped). Each tape gives a `.gwld` (video),
+  `.gwli` (index), `.gwlp` (Singe pack: scripts, images, sounds, target map) and `.txt` (id),
+  named after the tape (e.g. `Video Driver - Road Racer`).
 
-The `.gwld` files are written to the `out` folder, one per game, named after
-the game (e.g. `out/Sonic Fury.gwld`). Games already in `out` are skipped;
-delete a file to convert it again.
+Files already in `out` are skipped (delete them to convert again). A tape takes a few minutes and a
+few hundred MB on the SD card.
 
-What the conversion does, for each game:
+What the conversion does: the clips are joined in tape order, resampled to 24 frames per second and
+scaled to 320×240, each frame stored as a JPEG with its sound block (mono 22050 Hz), all in one file
+so the core reads one block per frame. For Captain Power the converter also records which areas of
+the picture flash (the targets the toy guns detected) so that hits work on the 24 fps video.
 
-- reads the framefile and joins its clips in disc-frame order (the Action Max
-  intro is kept, the Singe menu video `video_menu` is not);
-- video: raw 525-line disc captures (height 520 or more) are deinterlaced and
-  cropped to the 480 visible lines; everything is resampled to 24 frames per
-  second and scaled to 320x240 (the Game & Watch screen);
-- each frame is stored as a JPEG image (quality 6);
-- sound: the `.ogg` with the same name as the clip (or the video's own
-  soundtrack if there is none), mono, 22050 Hz, 16-bit, cut into one block per
-  frame (919 samples) and stored next to its image;
-- everything goes into one `.gwld` file (header + frame offset table +
-  image/sound blocks), so the core reads one block per frame.
+---
 
-A game takes several minutes to convert and a few hundred MB on the SD card.
+## Controls
 
-## 3. Installing on the SD card
-
-| File | Destination |
-|---|---|
-| `actionmax.bin` | `/cores/` |
-| `<game>.gwld` | `/roms/actionmax/` |
-
-`.gwld` files made earlier with the laserdisc core's converter work as they
-are: just move them to `/roms/actionmax/`.
-
-## 4. Controls
+**Action Max**
 
 | Button | Action |
 |---|---|
@@ -88,18 +108,45 @@ are: just move them to `/roms/actionmax/`.
 | START | pause / resume |
 | SELECT | hold 2 seconds to restart the tape |
 
-As on the real Action Max, a shot only counts while the sensor light in the
-bottom right of the picture is lit, and only if the crosshair is on the bright
-target spot. The crosshair flashes green on a hit (with a beep) and red on a
-miss. The top line shows hits, shots and accuracy (`TOUCHES` = hits,
-`TIRS` = shots). At the end of the tape, hold SELECT 2 seconds to play again.
+As on the real Action Max, a shot only counts while the sensor light in the bottom right of the
+picture is lit, and only if the crosshair is on the bright target spot. The crosshair flashes green
+on a hit (with a beep) and red on a miss. The top line shows hits, shots and accuracy.
 
-## 5. Building the core
+**Captain Power**: D-pad = crosshair, A = fire, B held = shield, START = start, SELECT = coin.
 
-With Docker:
+**Video Driver**: D-pad = steering, A and B = the game's buttons, START = start, SELECT = coin.
+
+---
+
+## Building
+
+With Docker Desktop running:
 
 ```
 docker run --rm -v "%cd%:/opt/workdir" -w /opt/workdir sylverb/retro-go-sd-builder:v1.5 make -j4 PROJECT_KIND=core
 ```
 
-This produces `actionmax.bin`.
+(or `make docker`). The result is `actionmax.bin`.
+
+Layout of the sources:
+
+- `src/main.c` — entry point: Action Max tape, or Singe game when a `.gwlp` pack is present
+- `src/actionmax.c` — Action Max player (video, light gun on the D-pad)
+- `src/ld/` — Singe player and engine of the laserdisc core (Lua 5.1, TrueType text, sprites, sounds),
+  copied by `scripts/sync_laserdisc.py`; `rom_stub.c` replaces the arcade boards, not needed here
+- `sdk/` — Retro-Go SD core SDK
+
+---
+
+## Credits and licences
+
+- Author: **alfchk**.
+- Thanks to **sylverb** for [Game & Watch Retro-Go SD](https://github.com/sylverb/game-and-watch-retro-go-sd), the firmware
+  and the core/homebrew template (MIT) this core is built on.
+- Thanks to **julenvitoria** for [ScummVM for Game & Watch (Retro-Go SD)](https://github.com/julenvitoria/scummvm-retro-go-sd).
+- Thanks to **Widge** for the Singe versions of Captain Power and Video Driver.
+- Thanks to the **Hypseus Singe** project ([github.com/DirtBagXon/hypseus-singe](https://github.com/DirtBagXon/hypseus-singe))
+  and its game data ([hypseus_singe_data](https://github.com/DirtBagXon/hypseus_singe_data)).
+- Third-party code included: Lua 5.1 (MIT), stb_truetype (public domain), TLSF allocator by Matthew Conte (BSD).
+- Hypseus Singe was used only as a **behaviour reference**; no code was copied from it.
+- Games and videos belong to their respective owners and are not distributed here.
