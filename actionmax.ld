@@ -40,6 +40,11 @@ SECTIONS
   } >ITCM :itcm
   __CORE_ITCM_CODE_END__ = .;
   __CORE_ITCM_BSS_END__ = .;
+  /* ROM-board code given back to the Singe heap (arena_reclaim in ld_main.c). No boards here: empty. */
+  __RECLAIM_ITCM_START__ = .;
+  __RECLAIM_ITCM_END__ = .;
+  __RECLAIM_RAM_START__ = .;
+  __RECLAIM_RAM_END__ = .;
   ASSERT(__CORE_ITCM_BSS_END__ <= __ITCM_CORE_START__ + __ITCM_CORE_LENGTH__, "Error: ITCM overflow")
 
   .core_entry __RAM_EMU_START__ :

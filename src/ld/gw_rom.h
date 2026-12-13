@@ -44,7 +44,12 @@ void        brd_run_tick(uint32_t out_fps_milli);
 int32_t     brd_disc_frame(void);
 uint32_t    brd_disc_fps(void);
 bool        brd_disc_fast(void);
+uint8_t     brd_overlay_slow(void);
+int         rom_disc_lane(void);       /* Cube Quest : video lue une image sur deux (+2 / -2), sinon 0 */
+bool        rom_music(void);           /* Cube Quest en partie, disque muet : musique */
+void        brd_load(uint32_t cyc, uint32_t t0);       /* temps de lecture de la video (Cube Quest : le calcul 3D prend le reste) */
 bool        rom_disc_fast(void);
+uint8_t     rom_overlay_slow(void);   /* superposition longue : duree du tour (ms) au-dela de laquelle on ne dessine plus ; 0 = sans */
 bool        brd_disc_audio_on(void);
 uint16_t    brd_debug_pc(void);
 void        brd_mix(int16_t *buf, int n, int rate);

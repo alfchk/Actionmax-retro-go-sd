@@ -458,6 +458,7 @@ typedef struct { int snd; uint32_t done, block; int16_t buf[ADPCM_SPB]; int n, i
 #define MAX_VOICE 6
 static snd_t   sounds[MAX_SND];
 static voice_t voices[MAX_VOICE];
+static int     mus_vol = 180;     /* musique (musicPlay) : 180/512 = un peu moins que le son du disque */
 
 static bool voice_fill(voice_t *v)
 {
@@ -510,7 +511,7 @@ void singe_mix(int16_t *out, int n)
             if (v->done >= s->nsmp) { v->i = v->n; continue; }
             /* bruitages a ~40 % : dans les jeux Singe ils sont mixes bien plus fort que la
              * bande son du film (le niveleur de sortie remonte ensuite l'ensemble) */
-            int m = out[k] + ((v->buf[v->i++] * SFX_GAIN) >> 9);   /* moitie, comme le disque (main.c) */
+            int m = out[k] + ((v->buf[v->i++] * (v->loop ? mus_vol : SFX_GAIN)) >> 9);   /* moitie, comme le disque (main.c) */
             v->done++;
             out[k] = (int16_t)(m > 32767 ? 32767 : (m < -32768 ? -32768 : m));
         }
@@ -1099,13 +1100,19 @@ static int play_sound(lua_State *Ls, bool loop)
     return 1;
 }
 API(a_soundPlay)     { return play_sound(Ls, false); }
-API(a_musicPlay)     { return play_sound(Ls, true); }
+API(a_musicPlay)     { for (int i = 0; i < MAX_VOICE; i++) if (voices[i].loop) voices[i].active = 0; return play_sound(Ls, true); }   /* une seule musique a la fois */
 API(a_soundStop)     { int c = nint(Ls, 1, -1); if (c >= 0 && c < MAX_VOICE) voices[c].active = 0; return 0; }
 API(a_soundPause)    { int c = nint(Ls, 1, -1); if (c >= 0 && c < MAX_VOICE) voices[c].paused = 1; return 0; }
 API(a_soundResume)   { int c = nint(Ls, 1, -1); if (c >= 0 && c < MAX_VOICE) voices[c].paused = 0; return 0; }
 API(a_soundIsPlaying){ int c = nint(Ls, 1, -1); lua_pushboolean(Ls, c >= 0 && c < MAX_VOICE && voices[c].active); return 1; }
-API(a_soundFullStop) { (void)Ls; for (int i = 0; i < MAX_VOICE; i++) voices[i].active = 0; return 0; }
+API(a_soundFullStop) { (void)Ls; for (int i = 0; i < MAX_VOICE; i++) if (!voices[i].loop) voices[i].active = 0; return 0; }   /* pas la musique (Hypseus) */
 API(a_musicStop)     { (void)Ls; for (int i = 0; i < MAX_VOICE; i++) if (voices[i].loop) voices[i].active = 0; return 0; }
+static void music_pause(bool on) { for (int i = 0; i < MAX_VOICE; i++) if (voices[i].loop) voices[i].paused = on; }
+API(a_musicPause)    { (void)Ls; music_pause(true); return 0; }
+API(a_musicResume)   { (void)Ls; music_pause(false); return 0; }
+API(a_musicIsPlaying){ bool on = false; for (int i = 0; i < MAX_VOICE; i++) if (voices[i].loop && voices[i].active) on = true; lua_pushboolean(Ls, on); return 1; }
+/* volume 0-1 (videoGetVolume = 1) : fondu de la musique de Cops */
+API(a_musicSetVolume){ float v = (float)luaL_optnumber(Ls, 1, 1); if (v < 0) v = 0; if (v > 1) v = 1; mus_vol = (int)(v * 180); return 0; }
 
 /* --- divers --- */
 API(a_singeVersion)       { lua_pushnumber(Ls, 3.0002); return 1; }
@@ -1129,11 +1136,16 @@ static bool vsnap_ok;
 static bool focus_on;
 static int16_t foc_x, foc_y, foc_w, foc_h;      /* zone de la video (pixels ecran 320x240) */
 
+/* Video Driver : scripts prevus pour une video 16:9 (800x450) dont l'image 4:3 occupe le centre (600x450) ; gwld_tool
+   retire les bandes noires -> les abscisses (zone agrandie, pixel sous la voiture) sont ramenees a l'image seule. */
+static bool v_pillar(void) { const char *s = gwlp_script(); return s && strstr(s, "videodriver"); }
+
 static bool vpix(lua_State *Ls, int *r, int *g, int *b)
 {
     if (!vsnap) { vsnap = gw_malloc_gc(VS_W * VS_H * 2); vsnap_ok = false; }
     if (!vsnap || !vsnap_ok) return false;
     int x = (int)(lua_tonumber(Ls, 1) * VS_W / ovl_w), y = (int)(lua_tonumber(Ls, 2) * VS_H / ovl_h);
+    if (v_pillar()) x = (x - VS_W / 8) * 4 / 3;
     if (x < 0) x = 0; if (x >= VS_W) x = VS_W - 1;
     if (y < 0) y = 0; if (y >= VS_H) y = VS_H - 1;
     uint16_t c = vsnap[y * VS_W + x];
@@ -1224,6 +1236,11 @@ API(a_vldpFocusArea)
 {
     int x = (int)(luaL_optnumber(Ls, 1, 0) / 2), y = (int)(luaL_optnumber(Ls, 2, 0) / 2);
     int w = (int)(luaL_optnumber(Ls, 3, 640) / 2), h = (int)(luaL_optnumber(Ls, 4, 480) / 2);
+    if (v_pillar()) {
+        int e = (x + w - SCR_W / 8) * 4 / 3;
+        x = (x - SCR_W / 8) * 4 / 3;
+        w = e - (x < 0 ? 0 : x);
+    }
     if (x < 0) x = 0; if (y < 0) y = 0;
     if (x + w > SCR_W) w = SCR_W - x;
     if (y + h > SCR_H) h = SCR_H - y;
@@ -1565,8 +1582,8 @@ static void register_api(void)
         {"soundFullStop", a_soundFullStop}, {"soundUnload", a_noop},
         {"soundGetVolume", a_one}, {"soundSetVolume", a_noop}, {"videoGetVolume", a_one}, {"videoSetVolume", a_noop},
         {"musicLoad", a_soundLoad}, {"musicPlay", a_musicPlay}, {"musicStop", a_musicStop},
-        {"musicPause", a_noop}, {"musicResume", a_noop}, {"musicIsPlaying", a_false},
-        {"musicSetVolume", a_noop}, {"musicUnload", a_noop},
+        {"musicPause", a_musicPause}, {"musicResume", a_musicResume}, {"musicIsPlaying", a_musicIsPlaying},
+        {"musicSetVolume", a_musicSetVolume}, {"musicUnload", a_noop},
         {"singeVersion", a_singeVersion}, {"singeGetScriptPath", a_singeGetScriptPath}, {"singeQuit", a_singeQuit},
         {"singeSetGameName", a_noop}, {"singeWantsCrosshairs", a_true}   /* pas de pistolet optique : le jeu dessine son viseur */,
         {"singeGetPauseFlag", a_false}, {"singeSetPauseFlag", a_noop},

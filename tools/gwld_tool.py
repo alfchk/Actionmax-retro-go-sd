@@ -199,7 +199,7 @@ CATALOG = [
     ("firefox", "Firefox", 1984, "Atari", "core", "yes", "firefoxa"),
     ("bsg", "Battlestar Galactica", 1984, "Atari", "lost", "?", "battlestar"),
     ("roadrunnerld", "Road Runner (laserdisc)", 1984, "Atari", "lost", "?", ""),
-    ("cubeqst", "Cube Quest", 1983, "Simutrek", "mame", "yes", "cubequest cubeqsta"),
+    ("cubeqst", "Cube Quest", 1983, "Simutrek", "core", "yes", "cubequest cubeqsta"),
     ("tq", "Thayers Quest", 1984, "RDI Video Systems", "core", "yes", "tq_alt tq_swear thayers thayersa"),
     ("quarterh", "Quarter Horse", 1983, "Electro-Sport", "video", "?", "quarterhorse"),
     ("casinostrip", "Casino Strip", 1984, "Status Games", "video", "?", "cstrip"),
@@ -548,12 +548,34 @@ def video_filter(vp):
         pre = f"yadif=0,crop={w}:480:0:44,"
     elif h and w * 3 > h * 4 * 1.15:   # video large (16:9, ex. versions HD des jeux ALG)
         cw = active_width(vp, w, h)
-        if cw < w:                     # image 4:3 entre deux bandes noires : on garde le centre
+        box = active_box(vp, w, h)
+        if box:                        # image entouree de noir des 4 cotes (Cops : place du cadre d'Hypseus)
+            pre = "crop=%d:%d:%d:%d," % box
+            print(f"  video {w}x{h} : bords noirs retires -> {box[0]}x{box[1]}")
+        elif cw < w:                     # image 4:3 entre deux bandes noires : on garde le centre
             pre = f"crop={cw}:{h}:{(w - cw) // 2 // 2 * 2}:0,"
             print(f"  video {w}x{h} : bandes noires retirees -> {cw}x{h}")
         else:
             print(f"  attention : video {w}x{h} en 16:9 sans bandes noires, ramenee a 4:3 (image comprimee)")
     return f"{pre}fps={OUT_FPS},scale=320:240:flags=lanczos"
+
+
+def active_box(vp, w, h):
+    """(l, h, x, y) de l'image si elle est entouree de noir des quatre cotes, sinon None."""
+    x0, y0, x1, y1 = w, h, 0, 0
+    for t in (60, 300, 600, 900, 1200, 1500):
+        r = subprocess.run(("ffmpeg", "-v", "info", "-nostats", "-ss", str(t), "-i", vp, "-t", "4", "-an",
+                            "-vf", "cropdetect=limit=24:round=2:reset=0", "-f", "null", "-"),
+                           capture_output=True, text=True)
+        for m in re.finditer(r"crop=([0-9]+):([0-9]+):([0-9]+):([0-9]+)", r.stderr):
+            cw, ch, cx, cy = map(int, m.groups())
+            if cw > 0 and ch > 0:
+                x0, y0, x1, y1 = min(x0, cx), min(y0, cy), max(x1, cx + cw), max(y1, cy + ch)
+    if x1 - x0 < w * 0.3 or y1 - y0 < h * 0.3 or x1 - x0 > w * 0.9 or y1 - y0 > h * 0.9:
+        return None
+    if x0 < w * 0.05 or y0 < h * 0.05:
+        return None
+    return x1 - x0, y1 - y0, x0, y0
 
 
 def active_width(vp, w, h):
@@ -2694,6 +2716,124 @@ def _const_hitbox_source(fname, order, G, box_call, keep=()):
     return f"function {fname}()\n" + "\n".join(code) + "\nend\n"
 
 
+COPS_BEFORE = b"""
+mainBezelLoaded = function() return true end
+controllerGetPadding = function() return 100 end
+controllerHowMany = function() return 0 end
+do  -- le script quitte si les 15 pistes du CD de musique manquent : elles ne sont pas dans le paquet (jeu sans musique)
+  local sz, attr = { 5718321,773155,876943,962292,908663,1145205,9215215,2682066,1380974,4827819,1389393,2086510,3477034,102841,295935 }, lfs.attributes
+  lfs.attributes = function(p, ...)
+    local n = tonumber(string.match(tostring(p), 'CD/track([0-9]+)') or '')
+    if n and sz[n] then return { size = sz[n], mode = 'file' } end
+    return attr(p, ...)
+  end
+end
+do  -- ecran 896x504 avec cadre decoratif (image du jeu : 172..724 x 50..419) -> la console ne montre que l'image
+  local X, Y, W, H = 172, 50, 552, 369
+  local res, fp, sd, sdf, ol, ob = setOverlayResolution, fontPrint, spriteDraw, spriteDrawFrame, overlayLine, overlayBox
+  setOverlayResolution = function() return res(W, H) end
+  setOverlaySize = function() return res(W, H) end
+  overlayGetWidth = function() return 896 end
+  overlayGetHeight = function() return 504 end
+  fontPrint = function(x, y, t) return fp(x - X, y - Y, t) end
+  spriteDraw = function(x, y, p, ...)
+    if p == sprCursor then  -- viseur du jeu trop petit a l'ecran de la console : croix dessinee
+      local cx, cy = mouse1x - X, mouse1y - Y
+      colorForeground(255, 40, 40)
+      ob(cx - 15, cy - 1, cx - 5, cy + 1) ob(cx + 5, cy - 1, cx + 15, cy + 1)
+      ob(cx - 1, cy - 15, cx + 1, cy - 5) ob(cx - 1, cy + 5, cx + 1, cy + 15)
+      return
+    end
+    return sd(x - X, y - Y, p, ...)
+  end
+  spriteDrawFrame = function(x, y, f, p) return sdf(x - X, y - Y, f, p) end
+  overlayLine = function(a, b, c, d)
+    if c <= X or a >= X + W or d < Y or b > Y + H then return end
+    return ol(a - X, b - Y, c - X, d - Y)
+  end
+  overlayBox = function(a, b, c, d) return ob(a - X, b - Y, c - X, d - Y) end
+  __gwbox, __gwprint = ob, fp
+end
+"""
+COPS_AFTER = b"""
+do
+  local press, release, move, level = onInputPressed, onInputReleased, onMouseMoved, setupLevel
+  local box, prt = __gwbox, __gwprint
+  mouseIndexSelect = function()
+    player1index, player2index, player3index = 0, -2, 0
+    p1Active, p2Active, p3Active = true, false, true
+    triggers, controllerTriggers = {}, {}
+    playerSelect = -1
+    lvlState = lvlEnd
+    gameflow = stateStartup
+  end
+  onInputPressed = function(k, i)
+    if k == SWITCH_BUTTON1 and p1Active and (iLives or 0) > 0 and bReloadDisabled == false and iBullets and iBullets < dip_MaxBullets
+       and not bPause and (currentLevel == levelDoLevels or currentLevel == levelPractice) then doReload() end
+    return press(k, i)
+  end
+  onInputReleased = function(k, i)
+    if k == SWITCH_BUTTON3 then p3BUTTON3 = false end
+    return release(k, i)
+  end
+  onMouseMoved = function(x, y, rx, ry, i)
+    move(x + 172, y + 50, rx, ry, i)
+    mouse3x, mouse3y = mouse1x, mouse1y
+  end
+  -- le cadre a un afficheur, des voyants de balles et de vies : en bas et en haut de l'image a la place
+  local function txt(x, y, t)
+    colorForeground(0, 0, 0) prt(x + 2, y + 2, t)
+    colorForeground(255, 152, 0) prt(x, y, t)
+  end
+  drawVFD = function(t)
+    local lead = string.match(t, '^ *')
+    local s = string.gsub(string.sub(t, #lead + 1), ' +$', '')
+    if s == '' then return end
+    fontSelect(font18)
+    local w = #s * 10
+    local x = (552 - w) / 2
+    if string.match(s, '^[0-9]+$') or string.sub(s, 1, 3) == 'CR.' then x = #lead > 8 and 540 - w or 12 end
+    txt(x, 344, s)
+  end
+  drawAttractStuff = function()
+    if iCredits == 0 then drawVFD('INSERT COIN') else drawVFD('CREDITS ' .. iCredits .. '  PRESS START') end
+  end
+  drawLives = function()
+    iLives = math.max(iLives, 0)
+    fontSelect(font18)
+    txt(12, 8, 'LIVES ' .. iLives)
+  end
+  drawBullets = function()
+    if iBullets <= 0 or iLives <= 0 then return end
+    colorForeground(255, 255, 50)
+    for k = 1, math.min(iBullets, 6) do box(542 - k * 12, 10, 549 - k * 12, 26) end
+  end
+  drawFuel = function()
+    fontSelect(font18)
+    txt(120, 344, 'FUEL')
+    colorForeground(90, 50, 0) box(215, 346, 394, 362)
+    colorForeground(255, 152, 0) box(215, 346, 215 + 179 * math.max(fuelLeft, 0) / fuelMax, 362)
+  end
+  fontFormatted2 = function(t, x, y, f, r, g, b, r2, g2, b2)
+    fontSelect(f)
+    colorForeground(r2, g2, b2)
+    fontPrint(x - 1, y - 1, t) fontPrint(x + 2, y + 2, t)
+    colorForeground(r, g, b)
+    fontPrint(x, y, t)
+  end
+end
+"""
+
+
+def cops_fix(txt):
+    """Cops (Hypseus MP) : un seul joueur tire ET conduit (le jeu reserve la conduite a un 2e peripherique) ; pas d'ecran
+    de choix des peripheriques ; le script refuse de demarrer sans le cadre decoratif d'Hypseus."""
+    m = re.search(rb"(?m)^dofile[(]MYDIR [.][.] .cops[.]bin.[)]", txt)
+    if not m:
+        return txt
+    return txt[:m.start()] + COPS_BEFORE + m.group(0) + bytes([10]) + COPS_AFTER + txt[m.end():]
+
+
 def convert_lua_bin(data, vdir, pk, log=print):
     """Programme Singe livre compile (bytecode Lua 5.1 standard, jeux American Laser Games
     "Multiplayer Edition") : rien n'est dechiffre, le bytecode est seulement reecrit.
@@ -2857,7 +2997,7 @@ def pack_singe(game_dir, title, out_dir, gwli_text=None, script=None, log=print)
         bp = os.path.join(game_dir, fn)
         if fn.lower().endswith(".bin") and open(bp, "rb").read(4) == b"\x1bLua":
             raw = open(bp, "rb").read()
-            if raw[5] != 0:
+            if raw[5] not in (0, 0x0F):      # 0x0F : masque d Hypseus (Cops), lu par luabc
                 log(f"  {fn} : format Lua modifie (0x{raw[5]:02X}), non pris en charge")
                 continue
             bc_main[bp], bc_prelude[bp] = convert_lua_bin(raw, vbase, pk, log)
@@ -2904,6 +3044,7 @@ def pack_singe(game_dir, title, out_dir, gwli_text=None, script=None, log=print)
                         txt = recal_loops(txt)
                         txt = choice_skip_fix(txt)
                         txt = spacepirates_title_fix(txt)
+                        txt = cops_fix(txt)
                         if lazy:
                             txt = lazy_dofiles(txt, lazy)
                         if re.match(r"(\w+-)?hit(box|map)", fn.lower()):

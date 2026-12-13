@@ -43,19 +43,62 @@ class Proto:
         self.lineinfo, self.locvars, self.upvals = [], [], []
 
 
+def _keystream(seed, n):
+    """flux ChaCha20 (RFC 8439, compteur 0), cle + nonce tires de seed par SplitMix64"""
+    M64, M32 = (1 << 64) - 1, 0xFFFFFFFF
+    raw, x = b"", seed
+    for _ in range(6):
+        x = (x + 0x9E3779B97F4A7C15) & M64
+        z = ((x ^ (x >> 30)) * 0xBF58476D1CE4E5B9) & M64
+        z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & M64
+        raw += struct.pack("<Q", z ^ (z >> 31))
+    base = list(struct.unpack("<4I", b"expand 32-byte k")) + list(struct.unpack("<8I", raw[:32]))
+    tail = list(struct.unpack("<3I", raw[32:44]))
+    out = bytearray()
+    for cnt in range((n + 63) // 64):
+        init = base + [cnt] + tail
+        w = init[:]
+        for r in range(20):
+            for i in range(4):
+                o = r & 1
+                a, b, c, d = i, 4 + (i + o) % 4, 8 + (i + 2 * o) % 4, 12 + (i + 3 * o) % 4
+                for s1, s2 in ((16, 12), (8, 7)):
+                    w[a] = (w[a] + w[b]) & M32; t = w[d] ^ w[a]; w[d] = (t << s1 | t >> (32 - s1)) & M32
+                    w[c] = (w[c] + w[d]) & M32; t = w[b] ^ w[c]; w[b] = (t << s2 | t >> (32 - s2)) & M32
+        out += struct.pack("<16I", *[(u + v) & M32 for u, v in zip(w, init)])
+    return bytes(out)
+
+
 class Reader:
+    """format 0 = standard ; format 0x0F = celui d'Hypseus (Cops) : code et chaines masques, graine dans l'en-tete"""
+    def unmask(self, v):
+        if self.seed is None or not v:
+            return v
+        if len(v) > len(self.ks):
+            self.ks = _keystream(self.seed, max(len(v), 2 * len(self.ks), 4096))
+        n = len(v)
+        return (int.from_bytes(v, "little") ^ int.from_bytes(self.ks[:n], "little")).to_bytes(n, "little")
+
     def __init__(self, b):
         self.b, self.p = b, 0
+        self.seed, self.ks = None, b""
         h = b[:12]
         if h[:4] != b"\x1bLua" or h[4] != 0x51:
             raise ValueError("pas du bytecode Lua 5.1")
-        if h[5] != 0:
+        if h[5] not in (0, 0x0F):
             raise ValueError("format Lua non standard (0x%02X)" % h[5])
         self.le = h[6] == 1
         self.si, self.ss, self.sn, self.nb, self.integral = h[7], h[8], h[9], h[10], h[11]
         if not self.le or self.si != 4 or self.sn != 4 or self.ss not in (4, 8) or self.integral:
             raise ValueError("en-tete Lua inattendu " + h.hex())
         self.p = 12
+        if h[5] == 0x0F:
+            typ, flags, seed = struct.unpack_from("<3I", b, 12)
+            self.p = 24
+            if typ != 0x0F:
+                raise ValueError("version de bytecode inconnue")
+            if flags & 0x0F == 0x0F:
+                self.seed = seed
 
     def u(self, n):
         v = int.from_bytes(self.b[self.p:self.p + n], "little"); self.p += n; return v
@@ -68,7 +111,7 @@ class Reader:
         if n == 0:
             return None
         v = self.b[self.p:self.p + n - 1]; self.p += n
-        return v
+        return self.unmask(v)
 
     def num(self):
         if self.nb == 8:
@@ -83,7 +126,8 @@ class Reader:
         f.source = self.s()
         f.line, f.lastline = self.i32(), self.i32()
         f.nups, f.nparams, f.vararg, f.maxstack = self.b[self.p:self.p + 4]; self.p += 4
-        f.code = [self.i32() for _ in range(self.i32())]
+        n = self.i32()
+        f.code = list(struct.unpack("<%dI" % n, self.unmask(self.b[self.p:self.p + 4 * n]))); self.p += 4 * n
         for _ in range(self.i32()):
             t = self.b[self.p]; self.p += 1
             if t == 0: f.k.append(None)

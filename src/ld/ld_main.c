@@ -798,7 +798,7 @@ static void vfseek(int h, uint32_t off)
     /* repere k : position relevee <= off - 64 Ko (newlib ne doit pas croire la cible dans son tampon) */
     if (!clmap) k = 0;
     while (k >= 1 && (k > clmap_done || clmap[(k - 1) * 2] + 65536 > off)) k--;
-    if (clmap && k >= 1 && (vpos[h] >= off + 65536 || off >= vpos[h] + (1u << 20))) {
+    if (clmap && k >= 1 && (vpos[h] > off || off >= vpos[h] + (1u << 20))) {
         uint8_t *e = fil_of(f);
         if (e && fil_ok(e, vpos[h]) && rd32(e + FIL_SCLUST) == cl_sclust && f->_ur == 0) {
             /* tampon newlib vide : sinon fseek revient d'abord a la position logique (_fflush_r),
@@ -851,6 +851,9 @@ static void clmap_build_all(void)
     fil_find();
     while (clmap_step()) wdog_busy();
 }
+#ifndef HOST_BUILD
+static void sf_init(uint8_t *work);
+#endif
 static uint32_t hdr_file_size_guard(void) { return clmap_n ? (clmap_n + 1) << 20 : 0xFFFFFFFFu; }
 static uint32_t vcost(int h, uint32_t off)
 {
@@ -882,6 +885,65 @@ static size_t vread(void *b, size_t sz, size_t n)
     size_t r = fread(b, sz, n, gwld_file);
     vpos[vcur] += (uint32_t)(r * sz);
     return r;
+}
+/* gros bloc lu d'un seul coup : newlib relit par morceaux de 1 Ko (2 commandes SD chacun, ~1 ms/Ko) ; ici son tampon est
+   vide puis remplace, le temps d'un remplissage, par la destination -> une lecture multi-secteurs par cluster */
+static size_t vread_big(void *b, size_t n)
+{
+#ifndef HOST_BUILD
+    FILE *f = gwld_file;
+    if (f->_ur == 0 && f->_r >= 0 && f->_bf._base && f->_bf._size > 1) {
+        uint8_t *d = (uint8_t *)b;
+        size_t k = (size_t)f->_r < n ? (size_t)f->_r : n;
+        memcpy(d, f->_p, k);
+        f->_p += k; f->_r -= (int)k;
+        if (n - k < 512) { k += fread(d + k, 1, n - k, f); vpos[vcur] += (uint32_t)k; return k; }
+        struct __sbuf sv = f->_bf;
+        uint8_t c = 0;
+        f->_bf._base = d + k; f->_bf._size = (int)(n - k);
+        if (fread(&c, 1, 1, f) == 1) k += (size_t)f->_r + 1;
+        f->_bf = sv; f->_p = sv._base; f->_r = 0;
+        vpos[vcur] += (uint32_t)k;
+        return k;
+    }
+#endif
+    return vread(b, 1, n);
+}
+
+#include "sdfast.h"
+/* son du disque pris a une autre image que celle montree (musique de Cube Quest : le programme coupe le disque pendant les
+   combats, ou la video fait des allers-retours) */
+#ifndef HOST_BUILD
+/* debut et fin de l'image idx dans le fichier (morceau de la table d'en-tete garde) */
+static uint8_t sf_sec[2560] __attribute__((aligned(4)));
+static bool sf_range(uint32_t idx, uint32_t *a, uint32_t *e, int w)
+{
+    static uint32_t tb[2][65], t0[2]; static uint8_t tn[2];
+    if (idx < t0[w] || idx + 1 >= t0[w] + tn[w]) {
+        const uint32_t k0 = idx >= 20 ? idx - 20 : 0, n = hdr.frames - k0 < 65 ? hdr.frames - k0 : 65;
+
+        tn[w] = 0;
+        const uint8_t *p = sf_file(table_pos + k0 * 4, sf_sec, n * 4);
+        if (!p) return false;
+        memcpy(tb[w], p, n * 4); t0[w] = k0; tn[w] = (uint8_t)n;
+    }
+    *a = tb[w][idx - t0[w]]; *e = tb[w][idx - t0[w] + 1];
+    return *e > *a + 4 + N_SMP * 2;
+}
+#endif
+static bool music_read(uint32_t idx)
+{
+#ifndef HOST_BUILD
+    uint32_t a, e;
+
+    if (sf_state != SF_ON || idx + 1 >= hdr.frames || !sf_range(idx, &a, &e, 1)) return false;
+    const uint8_t *p = sf_file(e - N_SMP * 2, sf_sec, N_SMP * 2);
+    if (!p) return false;
+    memcpy(audio_buf, p, N_SMP * 2);
+    return true;
+#else
+    (void)idx; return false;
+#endif
 }
 
 /* index plus dense, construit apres le demarrage des jeux Singe (l'index de depart, une image sur 16,
@@ -1095,6 +1157,38 @@ static void read_frame(uint32_t idx, bool decode)
         return;
     }
     cached_idx = -1;
+#ifndef HOST_BUILD
+    if (sf_state == SF_ON && idx + 1 < hdr.frames) {
+        static uint32_t last;
+        uint32_t a, e;
+        const uint32_t kr = common_emu_get_dwt_cycles();
+        if (sf_range(idx, &a, &e, 0)) {
+            const uint32_t jl = e - a - 4 - N_SMP * 2;
+            uint8_t *p = NULL;
+            if (decode && e - a + 1024 <= JPG_MAX) {
+                p = sf_file(a, jpg_in, e - a);
+                if (p && rd32(p) != jl) { sf_fail(30); p = NULL; }
+                if (p) { memcpy(audio_buf, p + 4 + jl, N_SMP * 2); memmove(jpg_in, p + 4, jl); }
+            } else if (!decode && (p = sf_file(e - N_SMP * 2, jpg_in, N_SMP * 2)) != NULL) memcpy(audio_buf, p, N_SMP * 2);
+            if (p) {
+                if (idx != last + 1) { snd_declick = true; prof_seek = 1; }
+                last = idx;
+                stream_next_idx = -1;
+                ld_prof.sk[ld_prof.sk_pos++ & 7].c_data = common_emu_get_dwt_cycles() - kr;
+                if (decode) {
+                    const bool good = jpeg_ok(jpg_in, jl);
+                    if (!good) bad_jpeg = true;
+                    cached_idx = (int32_t)idx; cached_jpg = good; cached_len = jl;
+                    if (good) {
+                        SCB_CleanDCache_by_Addr((uint32_t *)jpg_in, (jl + 31) & ~31);
+                        fb_wait_swap(); JPEG_DecodeToFrame((uint32_t)jpg_in, (uint32_t)lcd_get_active_buffer(), 0, 0, 0xFF);
+                    }
+                }
+                return;
+            }
+        }
+    }
+#endif
     bool seeked = false;
     if ((int32_t)idx != stream_next_idx) {
         seeked = true;
@@ -1121,8 +1215,15 @@ static void read_frame(uint32_t idx, bool decode)
                puis le saut exact (repere du Mo) : plus besoin de lire jusqu'a 15 images (~80 ms) */
             if (clmap && clmap_done + 1 >= clmap_n) {
                 uint32_t off = 0;
-                vseek(table_pos + idx * 4);
-                if (vread(&off, 4, 1) == 1 && off > table_pos && off < hdr_file_size_guard()) {
+                /* morceau de table garde (lecture acceleree de Cube Quest : un petit saut a chaque tour) */
+                static uint32_t tc[32], tc0; static uint8_t tcn;
+                if (!tcn || idx < tc0 || idx >= tc0 + tcn) {
+                    tc0 = idx >= 8 ? idx - 8 : 0;
+                    vseek(table_pos + tc0 * 4);
+                    tcn = (uint8_t)vread(tc, 4, hdr.frames - tc0 < 32 ? hdr.frames - tc0 : 32);
+                }
+                if (idx >= tc0 && idx < tc0 + tcn) off = tc[idx - tc0];
+                if (off > table_pos && off < hdr_file_size_guard()) {
                     sk->off = off; vseek(off); k1 = k2 = common_emu_get_dwt_cycles();
                     jcache[jcache_w].idx = (int32_t)idx; jcache[jcache_w].off = off;
                     jcache_w = (uint8_t)((jcache_w + 1) % JC_N);
@@ -1152,9 +1253,15 @@ static void read_frame(uint32_t idx, bool decode)
         } else if (otab) {
             sk->off = otab[idx / ostride]; vseek(otab[idx / ostride]); k1 = k2 = common_emu_get_dwt_cycles();
         } else {
-            uint32_t off = 0;
-            vseek(table_pos + idx * 4);
-            if (vread(&off, 4, 1) != 1) goto err;
+            /* morceau de la table d'en-tete garde : les boucles et petits sauts (Cube Quest, Firefox) ne la relisent pas */
+            static uint32_t tb[96], tb0; static uint8_t tbn;
+            if (idx < tb0 || idx >= tb0 + tbn) {
+                tb0 = idx >= 32 ? idx - 32 : 0; tbn = 0;
+                vseek(table_pos + tb0 * 4);
+                tbn = (uint8_t)vread(tb, 4, hdr.frames - tb0 < 96 ? hdr.frames - tb0 : 96);
+                if (idx >= tb0 + tbn) { tbn = 0; goto err; }
+            }
+            const uint32_t off = sk->off = tb[idx - tb0];
             vseek(off);
             k1 = k2 = common_emu_get_dwt_cycles();
         }
@@ -1163,9 +1270,21 @@ static void read_frame(uint32_t idx, bool decode)
     }
     uint32_t kd = common_emu_get_dwt_cycles();
     uint32_t jlen = 0;
-    if (vread(&jlen, 4, 1) != 1) goto err;
+    /* la longueur de l'image suivante est lue avec l'image courante (un seul bloc) */
+    static uint32_t nx_len, nx_idx = 0xFFFFFFFF, nx_pos;
+    if (!seeked && nx_idx == idx && nx_pos == vpos[vcur]) jlen = nx_len;
+    else if (vread(&jlen, 4, 1) != 1) goto err;
+    nx_idx = 0xFFFFFFFF;
 
     bool ok = decode && jlen <= JPG_MAX;
+    if (jlen + N_SMP * 2 + 4 <= JPG_MAX) {
+        const uint32_t want = jlen + N_SMP * 2;
+        size_t got = vread_big(jpg_in, want + (idx + 1 < hdr.frames ? 4 : 0));
+        if (got < want) goto err;
+        memcpy(audio_buf, jpg_in + jlen, N_SMP * 2);
+        if (got == want + 4) { memcpy(&nx_len, jpg_in + want, 4); nx_idx = idx + 1; nx_pos = vpos[vcur]; }
+        goto data_done;
+    }
     if (ok) { if (vread(jpg_in, 1, jlen) != jlen) goto err; }
     else {   /* image non affichee : lue quand meme (pas de fseek SEEK_CUR, voir plus haut) */
         uint32_t left = jlen;
@@ -1177,6 +1296,7 @@ static void read_frame(uint32_t idx, bool decode)
     }
 
     if (vread(audio_buf, 2, N_SMP) != N_SMP) goto err;
+data_done:
     if (seeked) ld_prof.sk[(ld_prof.sk_pos - 1) & 7].c_data = common_emu_get_dwt_cycles() - kd;
     stream_next_idx = idx + 1;
     if (!seeked && !dense_step() && !clmap_step()) park_step_once();
@@ -1740,6 +1860,14 @@ static void arena_setup(void)
     if (d > 24 * 1024) { size_t take = d - 16 * 1024; gw_arena_add(dtc_malloc(take), take); }
     printf("arene : %u Ko\n", (unsigned)(gw_arena_total() / 1024));
 }
+/* Jeux Singe : le code des processeurs emules (Z80, 6502, 8088, 6809, 68000...) ne servira pas -> sa place (~75 Ko)
+   rejoint la memoire du moteur. Le core est recharge a chaque lancement de jeu. */
+static void arena_reclaim(void)
+{
+    extern uint8_t __RECLAIM_ITCM_START__[], __RECLAIM_ITCM_END__[], __RECLAIM_RAM_START__[], __RECLAIM_RAM_END__[];
+    gw_arena_add(__RECLAIM_RAM_START__, (size_t)(__RECLAIM_RAM_END__ - __RECLAIM_RAM_START__));
+    gw_arena_add(__RECLAIM_ITCM_START__, (size_t)(__RECLAIM_ITCM_END__ - __RECLAIM_ITCM_START__));
+}
 static void blit_ld(void) { common_ingame_overlay(); }
 
 static void show_video_errors(void)
@@ -1761,17 +1889,54 @@ static void diag(const char *s) { (void)s; }   /* etapes de demarrage : coupe */
    retours en arriere dans le fichier, tres lents sans "fast seek"). On avance donc d'une
    image par tour tant que le disque joue, en restant a +-1 image de sa position ;
    disque arrete = image exacte ; vrai saut (recherche) = on suit tout de suite. */
+/* Cube Quest, Firefox : image EXACTE. ffmpeg (30 -> 24 images/s) jette une image du disque sur cinq ; calage releve sur les
+   numeros graves en haut des images (bande VBI) : image k du .gwld = derniere image n du disque telle que
+   n*24/29,97 + 0,30 >= k. lane = pas de 2 (Cube Quest : images paires / impaires = deux suites entrelacees, l'une filmee a
+   l'envers) : une image jetee est remplacee par la precedente de la MEME suite. jumped : debut d'une scene (Firefox). */
+static int32_t exact_idx(int32_t disc, int lane, bool jumped)
+{
+    if (!nseg) return disc < 0 ? 0 : disc;
+    int64_t r = (int64_t)disc - segs[0].disc_start;
+    static int64_t pos;             /* image du disque montree (pas de 2) */
+    static int p_lane;
+    int64_t f = seg_fps(&segs[0]), o = out_fps_milli;
+    if (f == 29970) { f = 30000; o = o * 1001 / 1000; }     /* 30000/1001 exact : 29,97 derive d'une image en fin de disque */
+    if (r < 0) r = 0;
+    #define EX_K(n) (((n) * o * 100 + 30 * f) / (f * 100))
+    int64_t k = EX_K(r);
+    /* pas de 2 : une image DISPONIBLE de la suite par tour (5 pas du jeu = 4 images gardees = 4 tours) ; viser l'image
+       demandee en sautait une puis tombait sur une jetee -> arret un tour sur quatre */
+    if (lane) {
+        const int64_t late = p_lane == lane ? (r - pos) / lane : 99;
+        if (late < 0 || late > 3 || ((r - pos) & 1)) pos = EX_K(r + 1) == k && r >= lane ? r - lane : r;
+        else {
+            int64_t nx = pos + lane;
+            if (nx >= 0 && EX_K(nx + 1) == EX_K(nx)) nx += lane;
+            if (nx >= 0 && (r - nx) * lane >= 0) pos = nx;
+        }
+        k = EX_K(pos);
+    } else if (EX_K(r + 1) == k && !jumped && k > 0) k--;       /* image jetee a la conversion */
+    p_lane = lane;
+    #undef EX_K
+    if (k >= (int64_t)hdr.frames) k = (int64_t)hdr.frames - 1;
+    return (int32_t)k;
+}
 static int32_t smooth_idx(int32_t target)
 {
-    static int32_t vcur = -1, last_t = -1;
+    const int32_t ahead = rom_overlay_slow() ? 0 : 1;    /* scenes entrelacees : jamais en avance (image d'une autre scene) */
+    static int32_t vcur = -1, last_t = -1, last_t2 = -1;
     static uint8_t still;
+    /* image fixe tenue par un aller-retour d'une image (Firefox) : ne pas la faire trembler */
+    const bool rock = target == last_t2 && (target == last_t + 1 || target == last_t - 1);
+    last_t2 = last_t;
+    if (rock && vcur >= target - 1 && vcur <= target + 1) { last_t = target; return vcur; }
     if (vcur < 0 || target > vcur + 3 || target + 3 < vcur) { vcur = target; still = 0; }
     else {
         if (target != last_t) still = 0; else if (still < 255) still++;
-        if (still >= 2) { if (vcur > target + 1 || vcur < target) vcur = target; }
+        if (still >= 2) { if (vcur > target + ahead || vcur < target) vcur = target; }
         else {
             vcur++;
-            if (vcur > target + 1) vcur = target + 1;
+            if (vcur > target + ahead) vcur = target + ahead;
             else if (vcur < target - 1) vcur = target - 1;
         }
     }
@@ -1792,6 +1957,9 @@ static void ld_close_files(void)
 {
     for (int i = 0; i < NV; i++) if (vh[i]) { fclose(vh[i]); vh[i] = NULL; }
     gwld_file = NULL;
+#ifndef HOST_BUILD
+    sf_state = SF_OFF;                   /* carte bientot demontee */
+#endif
     gwlp_suspend();
     brd_suspend();
     ld_files_closed = true;
@@ -1810,6 +1978,9 @@ static void ld_reopen_files(void)
     park_off_ok[0] = park_off_ok[1] = false; park_h[0] = park_h[1] = -1;
     gwlp_resume();
     brd_resume();
+#ifndef HOST_BUILD
+    if (gwld_file) sf_init(sf_sec);    /* pas jpg_in : l'image gardee resservirait */
+#endif
 }
 
 /* au reveil, le firmware remet l'horloge des reglages : on remet la notre */
@@ -1923,7 +2094,7 @@ void ld_app_main(uint8_t load_state, uint8_t start_paused, int8_t save_slot)
             snprintf(m, sizeof(m), "5 id = %s", gid);
             diag(m);
         }
-        if (want_singe) st.mode = ST_SINGE;
+        if (want_singe) { st.mode = ST_SINGE; arena_reclaim(); }
         else if (rom_supported(gid)) {
             char err[160];
             for (int k = 0; k < 2; k++) {
@@ -1950,6 +2121,9 @@ void ld_app_main(uint8_t load_state, uint8_t start_paused, int8_t save_slot)
         gw_draw_text(60, 98, "Preparing the video...", 0xFFFF); lcd_swap();
         gw_draw_text(60, 98, "Preparing the video...", 0xFFFF);
         clmap_build_all();
+#ifndef HOST_BUILD
+        sf_init(jpg_in);
+#endif
     }
     singe_lowmem_hook = dense_release;
     if (st.mode == ST_SINGE) {
@@ -1989,6 +2163,7 @@ void ld_app_main(uint8_t load_state, uint8_t start_paused, int8_t save_slot)
         bool draw = common_emu_frame_loop();
         odroid_input_read_gamepad(&joy);
         {
+            if (LD_DEBUG) while (ld_remote & (1u << 30)) wdog_refresh();   /* sonde : image gelee */
             uint32_t rm = ld_remote & ~(1u << ODROID_INPUT_POWER);   /* jamais la veille a distance */
             for (int k = 0; k < ODROID_INPUT_MAX; k++) if (rm & (1u << k)) joy.values[k] = 1;
         }
@@ -2025,19 +2200,13 @@ void ld_app_main(uint8_t load_state, uint8_t start_paused, int8_t save_slot)
             if (gun < 0) {
                 /* viseur seulement pour les jeux de tir (le Framework definit aussi onMouseMoved) */
                 static const char *const guns[] = { "maddog", "wsjr", "johnny", "cp_hd", "cp2dw", "crime", "space_pirates", "spacepirates",
-                                                    "lbh", "bounty", "gallagher", "fastdraw", "marbvice", "tierras", "drugwars", "platoon", "freedomfighter", "captainpower", "cpower", NULL };
+                                                    "lbh", "bounty", "gallagher", "fastdraw", "marbvice", "tierras", "drugwars", "platoon", "freedomfighter", "captainpower", "cpower", "/cops", NULL };
                 const char *sc = gwlp_script();
                 gun = 0;
                 for (int k = 0; guns[k] && sc; k++) if (strstr(sc, guns[k])) gun = singe_wants_mouse() ? (singe_gun_mp() || strstr(sc, "platoon") || strstr(sc, "captainpower") || strstr(sc, "cpower") ? 2 : strstr(sc, "freedomfighter") ? 3 : 1) : 0;   /* 2 : tir = BUTTON3 ; 3 : B + croix = directions */
                 /* Space Battleship Yamato : choix du niveau 2 au viseur (4 cases) ; la croix sert aussi aux actions
                    -> elle envoie les directions ET deplace le viseur (au depart dans la case "COMPLETE GAME") */
                 if (sc && strstr(sc, "starblazers")) { gun = 4; gx = 80 << 4; gy = 54 << 4; }
-                if (!ld_diag_t) {
-                    const char *bn = sc ? strrchr(sc, '/') : NULL;
-                    snprintf(ld_diag, sizeof(ld_diag), "%.28s mode %d%s", bn ? bn + 1 : (sc ? sc : "?"), gun,
-                             gwlp_find("__flash.bin") >= 0 ? " targets" : "");
-                    ld_diag_t = 300;
-                }
             }
             /* gun 3 (Freedom Fighter : tir dans une zone, rares actions direction + tir) :
                B maintenu = la croix envoie des directions, le viseur ne bouge pas */
@@ -2160,9 +2329,18 @@ void ld_app_main(uint8_t load_state, uint8_t start_paused, int8_t save_slot)
 #undef EDGE
 #undef FALL
             memcpy(prev, now, sizeof(prev));
+            /* le firmware, une fois en retard, saute toutes les images tant que l'avance n'est pas rattrapee (ecran fige) ;
+               ici c'est la duree du tour qui decide (plus bas) */
+            if (rom_overlay_slow()) draw = true;
             uint32_t rc0 = common_emu_get_dwt_cycles();
             rom_run_tick(out_fps_milli);
-            {   int32_t tgt = (int32_t)ldp_disc_to_idx(rom_disc_frame());
+            {   int32_t tgt;
+                if (rom_overlay_slow()) {
+                    static int32_t dl = -1000;
+                    const int32_t d = rom_disc_frame();
+                    tgt = exact_idx(d, rom_disc_lane(), d > dl + 6 || d < dl);
+                    dl = d;
+                } else tgt = (int32_t)ldp_disc_to_idx(rom_disc_frame());
                 st.cur_idx = smooth_idx(tgt);
                 /* lecture acceleree (GP World x2-x3) : le lissage gardait 1 image de retard = route en avance sur
                    les voitures adverses (dans les arbres dans les virages) */
@@ -2175,8 +2353,30 @@ void ld_app_main(uint8_t load_state, uint8_t start_paused, int8_t save_slot)
                     fb_wait_swap(); memset(lcd_get_active_buffer(), 0, 320 * 240 * 2);
                 }
             }
-            else if (gwld_file) read_frame(st.cur_idx, draw);
+            else if (gwld_file) {
+#ifndef HOST_BUILD
+                /* lecture rapide coupee par une erreur de la carte : remise en marche ~2 s plus tard */
+                static uint8_t off_n;
+                if (sf_state == SF_OFF && ld_sf_dbg[3] && ld_sf_dbg[2] < 100) { if (++off_n >= 48) { off_n = 0; sf_init(sf_sec); } }
+#endif
+                read_frame(st.cur_idx, draw);
+            }
             uint32_t rc2 = common_emu_get_dwt_cycles();
+            /* tour deja trop long : pas de dessin (l'image precedente reste), sinon le son arriverait en retard */
+            /* musique : elle continue a partir de la ou le disque jouait */
+            static uint32_t mus_idx;
+            bool music = false;
+            if (rom_overlay_slow()) {
+                if (rom_music()) {
+                    const uint32_t m0 = ldp_disc_to_idx(16100), m1 = ldp_disc_to_idx(27800);
+                    if (mus_idx < m0 || mus_idx >= m1) mus_idx = m0;
+                    music = music_read(mus_idx);
+                    mus_idx++;
+                } else if (rom_disc_audio_on()) mus_idx = st.cur_idx + 1;
+                rc2 = common_emu_get_dwt_cycles();
+                brd_load(rc2 - rc1, rc0);          /* calcul 3D de Cube Quest : tout le temps qui reste */
+            }
+            if (draw && rom_overlay_slow() && rc2 - rc0 > 340000u * rom_overlay_slow()) draw = false;
             if (draw) { fb_wait_swap(); rom_draw_overlay((uint16_t *)lcd_get_active_buffer()); }   /* graphismes de la carte */ uint32_t rc3 = common_emu_get_dwt_cycles();
             rom_draw_scores(brd_text_transparent() ? gw_draw_text_tr : gw_draw_text);
             show_video_errors();
@@ -2187,18 +2387,36 @@ void ld_app_main(uint8_t load_state, uint8_t start_paused, int8_t save_slot)
             /* image figee alors que le lecteur "joue" (fin de la video convertie atteinte, ex. Star
                Blazer apres la piece) : on rejouerait le meme bloc de son -> bourdonnement strident */
             static uint8_t same_n;
-            if (st.cur_idx == last_idx) { if (same_n < 255) same_n++; } else same_n = 0;
-            if (same_n >= 3) vid = false;
             /* vrai saut seulement (recherche) : l'image avance de 0 a 2 par tour en lecture normale */
             bool jump = st.cur_idx > last_idx + 30 || st.cur_idx + 30 < last_idx;   /* vraie recherche seulement */
+            {   /* l'image n'avance plus (arret sur image, ou oscillation de +-1 autour d'elle) : ne pas rejouer les
+                   memes blocs de son */
+                static uint32_t hi_idx;
+                if (jump || st.cur_idx > hi_idx || st.cur_idx + 4 < hi_idx) { hi_idx = st.cur_idx; same_n = 0; }
+                else if (same_n < 255) same_n++;
+                if (same_n >= 2) vid = false;
+            }
+            if (music) { vid = true; jump = false; snd_declick = false; }   /* musique suivie : l'image saute, pas le son */
+            {   static bool mus0; if (music != mus0) snd_declick = true; mus0 = music; }
             last_idx = st.cur_idx;
-            if (jump) gain = 0;                   /* recherche : on repart du silence */
             int32_t target = vid ? 256 : 0;
             for (int i = 0; i < N_SMP; i++) {
                 if (gain < target) gain += 16; else if (gain > target) gain -= 16;
                 if (gain > 256) gain = 256;
                 if (gain < 0) gain = 0;
                 rmix[i] = (int16_t)((audio_buf[i] * gain) >> 8);
+            }
+            {   /* saut : la nouvelle image part du dernier echantillon joue et rejoint le sien en ~6 ms (pas de "clac") */
+                static int16_t rlast;
+                if (jump || snd_declick) {
+                    int32_t d = rlast - rmix[0];
+                    for (int i = 0; i < 128; i++) {
+                        int32_t y = rmix[i] + d * (128 - i) / 128;
+                        rmix[i] = (int16_t)(y > 32767 ? 32767 : y < -32768 ? -32768 : y);
+                    }
+                    snd_declick = false;
+                }
+                rlast = rmix[N_SMP - 1];
             }
             int32_t pk_raw = 0, pk_lvl = 0;
             for (int i = 0; i < N_SMP; i++) { int32_t a = audio_buf[i] < 0 ? -audio_buf[i] : audio_buf[i]; if (a > pk_raw) pk_raw = a; }

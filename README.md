@@ -1,4 +1,4 @@
-# Action Max core for Game & Watch Retro-Go SD
+# VHS core (formerly Action Max) for Game & Watch Retro-Go SD
 
 A dynamic core for [Game & Watch Retro-Go SD](https://github.com/sylverb/game-and-watch-retro-go-sd)
 that plays the **VHS interactive games** of the late 1980s on the Nintendo Game & Watch:
@@ -11,6 +11,16 @@ that plays the **VHS interactive games** of the late 1980s on the Nintendo Game 
 Videos are re-encoded on a PC to 320×240 / 24 fps with `tools/actionmax_tool.py` into one `.gwld`
 file per tape. **No videos are provided**: you need your own copies of the games.
 
+### Why the new name (VHS)
+
+The core started with the Action Max tapes only, so it was called **Action Max**. Since v1.1.0 it also
+plays Captain Power and Video Driver, which are not Action Max games: what all these games share is
+that they are **interactive VHS tapes**. The launcher tab is therefore now called **VHS**, with a VHS
+logo and a cassette icon.
+
+Nothing else changes: the file is still `/cores/actionmax.bin`, the games stay in `/roms/actionmax/`
+and the covers in `/covers/actionmax/`, so an existing SD card keeps working after the update.
+
 ---
 
 ## Game status
@@ -22,19 +32,20 @@ file per tape. **No videos are provided**: you need your own copies of the games
 | Hydrosub 2021 | 1987 | Worlds of Wonder | `hydrosub2021.txt` | ✅ Playable | D-pad aim, A/B fire |
 | The Rescue of Pops Ghostly | 1987 | Worlds of Wonder | `popsghostly.txt` | ✅ Playable | D-pad aim, A/B fire |
 | Sonic Fury | 1987 | Worlds of Wonder | `sonicfury.txt` | ✅ Playable | D-pad aim, A/B fire |
-| Captain Power (Skill 1) Future Force Training | 1987 | Mattel | `cpower1.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 2) Bio-Dread Strike Mission | 1987 | Mattel | `cpower2.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 3) Raid on Volcania | 1987 | Mattel | `cpower3.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 4) Lord Dread Strikes Back | 1987 | Mattel | `cpower4.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Captain Power - Greatest Hits | 1987 | Mattel | `cpowergh.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Video Driver - California Chase | 1988 | View-Master | `calichase.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Captain Power (Skill 1) Future Force Training | 1987 | Mattel | `cpower1.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 2) Bio-Dread Strike Mission | 1987 | Mattel | `cpower2.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 3) Raid on Volcania | 1987 | Mattel | `cpower3.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 4) Lord Dread Strikes Back | 1987 | Mattel | `cpower4.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
+| Captain Power - Greatest Hits | 1987 | Mattel | `cpowergh.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
+| Video Driver - California Chase | 1988 | View-Master | `calichase.txt` | ✅ Playable | D-pad steer, A / B game buttons |
 | Video Driver - Halahara Touring | 1988 | View-Master | `halahara.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
-| Video Driver - I am a Patrolman | 1988 | View-Master | `patrolman.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - I am a Patrolman | 1988 | View-Master | `patrolman.txt` | ✅ Playable | D-pad steer, A / B game buttons |
 | Video Driver - Police Pursuit | 1988 | View-Master | `pursuit.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
 | Video Driver - Road Racer | 1988 | View-Master | `roadracer.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
 | Video Driver - Seaside Drive | 1988 | View-Master | `seaside.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
 
-✅ tested on the console, works well · 🚧 works on the PC test bench, being tested on the console
+✅ tested on the console, works well · 🚧 works on the PC test bench; on the console the game starts
+(menus, intro, crosshair) but the fights have not been fully checked yet.
 
 ---
 
@@ -42,7 +53,7 @@ file per tape. **No videos are provided**: you need your own copies of the games
 
 1. Use the Retro-Go SD firmware **v2.0 or later** (dynamic cores).
 2. Copy `actionmax.bin` to `/cores/` on the SD card. The launcher shows an **Action Max** tab
-   listing `/roms/actionmax/*.gwld`.
+   listing `/roms/actionmax/*.gwld` under the name **VHS**.
 3. Convert your games (below) and copy everything from the `out` folder to `/roms/actionmax/`.
 
 SD card layout:
@@ -135,6 +146,7 @@ Layout of the sources:
 - `src/ld/` — Singe player and engine (Lua 5.1, TrueType text, sprites, sounds); `rom_stub.c`
   replaces the arcade boards, not needed here
 - `sdk/` — Retro-Go SD core SDK
+- `scripts/make_logos.py` — draws the launcher logos (`src/assets/header.png` VHS name, `pad.png` cassette)
 
 ---
 

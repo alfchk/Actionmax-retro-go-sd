@@ -30,3 +30,7 @@ void     brd_suspend(void) { }
 void     brd_resume(void) { }
 void     brd_draw_text(void (*t)(int, int, const char *, uint16_t)) { (void)t; }
 bool     brd_text_transparent(void) { return false; }
+uint8_t  rom_overlay_slow(void) { return 0; }
+void     brd_load(uint32_t c, uint32_t t0) { (void)c; (void)t0; }
+int      rom_disc_lane(void) { return 0; }
+bool     rom_music(void) { return false; }

@@ -128,9 +128,9 @@ pack: $(TARGET_BIN) $(PAD_LOGO) $(HEADER_LOGO)
 	$(V)$(ECHO) [ PACK CORE ] $(PACKED_BIN) version=$(CORE_VERSION)
 	$(V)python3 $(PACK_CORE) \
 		--elf $(TARGET_ELF) --bin $(TARGET_BIN) \
-		--system-name "Action Max" --dirname actionmax \
+		--system-name "VHS" --dirname actionmax \
 		--extensions "gwld" \
-		--core-name "Action Max" \
+		--core-name "VHS (Action Max)" \
 		--version "$(CORE_VERSION)" \
 		--pad-logo $(PAD_LOGO) \
 		--header-logo $(HEADER_LOGO) \
