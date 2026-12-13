@@ -23,37 +23,54 @@ and the covers in `/covers/actionmax/`, so an existing SD card keeps working aft
 
 ---
 
-## Game status
+## Compatible games, by system
 
-| Game | Year | Publisher | Framefile | Status | Controls |
-|---|---|---|---|---|---|
-| 38 Ambush Alley | 1987 | Worlds of Wonder | `38ambushalley.txt` | ✅ Playable | D-pad aim, A/B fire |
-| Blue Thunder | 1987 | Worlds of Wonder | `bluethunder.txt` | ✅ Playable | D-pad aim, A/B fire |
-| Hydrosub 2021 | 1987 | Worlds of Wonder | `hydrosub2021.txt` | ✅ Playable | D-pad aim, A/B fire |
-| The Rescue of Pops Ghostly | 1987 | Worlds of Wonder | `popsghostly.txt` | ✅ Playable | D-pad aim, A/B fire |
-| Sonic Fury | 1987 | Worlds of Wonder | `sonicfury.txt` | ✅ Playable | D-pad aim, A/B fire |
-| Captain Power (Skill 1) Future Force Training | 1987 | Mattel | `cpower1.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 2) Bio-Dread Strike Mission | 1987 | Mattel | `cpower2.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 3) Raid on Volcania | 1987 | Mattel | `cpower3.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 4) Lord Dread Strikes Back | 1987 | Mattel | `cpower4.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
-| Captain Power - Greatest Hits | 1987 | Mattel | `cpowergh.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
-| Video Driver - California Chase | 1988 | View-Master | `calichase.txt` | ✅ Playable | D-pad steer, A / B game buttons |
-| Video Driver - Halahara Touring | 1988 | View-Master | `halahara.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
-| Video Driver - I am a Patrolman | 1988 | View-Master | `patrolman.txt` | ✅ Playable | D-pad steer, A / B game buttons |
-| Video Driver - Police Pursuit | 1988 | View-Master | `pursuit.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
-| Video Driver - Road Racer | 1988 | View-Master | `roadracer.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
-| Video Driver - Seaside Drive | 1988 | View-Master | `seaside.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+### Action Max
 
-✅ tested on the console, works well · 🚧 works on the PC test bench; on the console the game starts
-(menus, intro, crosshair) but the fights have not been fully checked yet.
+Worlds of Wonder, 1987 — light-gun tapes, played by the Action Max player of the core.
+
+| Game | Framefile | Status | Controls |
+|---|---|---|---|
+| 38 Ambush Alley | `38ambushalley.txt` | ✅ Playable | D-pad aim, A/B fire |
+| Blue Thunder | `bluethunder.txt` | ✅ Playable | D-pad aim, A/B fire |
+| Hydrosub 2021 | `hydrosub2021.txt` | ✅ Playable | D-pad aim, A/B fire |
+| Sonic Fury | `sonicfury.txt` | ✅ Playable | D-pad aim, A/B fire |
+| The Rescue of Pops Ghostly | `popsghostly.txt` | ✅ Playable | D-pad aim, A/B fire |
+
+### Captain Power and the Soldiers of the Future
+
+Mattel, 1987 — Singe versions by Widge.
+
+| Game | Framefile | Status | Controls |
+|---|---|---|---|
+| Captain Power (Skill 1) Future Force Training | `cpower1.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 2) Bio-Dread Strike Mission | `cpower2.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 3) Raid on Volcania | `cpower3.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 4) Lord Dread Strikes Back | `cpower4.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power - Greatest Hits | `cpowergh.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+
+### Video Driver
+
+View-Master, 1988 — Singe versions by Widge.
+
+| Game | Framefile | Status | Controls |
+|---|---|---|---|
+| Video Driver - California Chase | `calichase.txt` | ✅ Playable | D-pad steer, A / B game buttons |
+| Video Driver - Halahara Touring | `halahara.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - I am a Patrolman | `patrolman.txt` | ✅ Playable | D-pad steer, A / B game buttons |
+| Video Driver - Police Pursuit | `pursuit.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Road Racer | `roadracer.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Seaside Drive | `seaside.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+
+✅ tested on the console, works well · 🚧 Starts on the console: menus, intro and crosshair work, the fights have not been fully checked yet · 🚧 Work in progress: works on the PC test bench, not yet tested on the console
 
 ---
 
 ## Installation
 
 1. Use the Retro-Go SD firmware **v2.0 or later** (dynamic cores).
-2. Copy `actionmax.bin` to `/cores/` on the SD card. The launcher shows an **Action Max** tab
-   listing `/roms/actionmax/*.gwld` under the name **VHS**.
+2. Copy `actionmax.bin` to `/cores/` on the SD card. The launcher shows a **VHS** tab
+   listing `/roms/actionmax/*.gwld`.
 3. Convert your games (below) and copy everything from the `out` folder to `/roms/actionmax/`.
 
 SD card layout:
