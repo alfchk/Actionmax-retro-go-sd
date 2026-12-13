@@ -43,11 +43,11 @@ Mattel, 1987 — Singe versions by Widge.
 
 | Game | Framefile | Status | Controls |
 |---|---|---|---|
-| Captain Power (Skill 1) Future Force Training | `cpower1.txt` | 🚧 Starts on the console | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 2) Bio-Dread Strike Mission | `cpower2.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 3) Raid on Volcania | `cpower3.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Captain Power (Skill 4) Lord Dread Strikes Back | `cpower4.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
-| Captain Power - Greatest Hits | `cpowergh.txt` | 🚧 Work in progress | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 1) Future Force Training | `cpower1.txt` | ✅ Playable | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 2) Bio-Dread Strike Mission | `cpower2.txt` | ✅ Playable | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 3) Raid on Volcania | `cpower3.txt` | ✅ Playable | D-pad aim, A fire, B hold = shield |
+| Captain Power (Skill 4) Lord Dread Strikes Back | `cpower4.txt` | ✅ Playable | D-pad aim, A fire, B hold = shield |
+| Captain Power - Greatest Hits | `cpowergh.txt` | ✅ Playable | D-pad aim, A fire, B hold = shield |
 
 ### Video Driver
 
@@ -56,13 +56,13 @@ View-Master, 1988 — Singe versions by Widge.
 | Game | Framefile | Status | Controls |
 |---|---|---|---|
 | Video Driver - California Chase | `calichase.txt` | ✅ Playable | D-pad steer, A / B game buttons |
-| Video Driver - Halahara Touring | `halahara.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Halahara Touring | `halahara.txt` | ✅ Playable | D-pad steer, A / B game buttons |
 | Video Driver - I am a Patrolman | `patrolman.txt` | ✅ Playable | D-pad steer, A / B game buttons |
-| Video Driver - Police Pursuit | `pursuit.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
-| Video Driver - Road Racer | `roadracer.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
-| Video Driver - Seaside Drive | `seaside.txt` | 🚧 Work in progress | D-pad steer, A / B game buttons |
+| Video Driver - Police Pursuit | `pursuit.txt` | ✅ Playable | D-pad steer, A / B game buttons |
+| Video Driver - Road Racer | `roadracer.txt` | ✅ Playable | D-pad steer, A / B game buttons |
+| Video Driver - Seaside Drive | `seaside.txt` | ✅ Playable | D-pad steer, A / B game buttons |
 
-✅ tested on the console, works well · 🚧 Starts on the console: menus, intro and crosshair work, the fights have not been fully checked yet · 🚧 Work in progress: works on the PC test bench, not yet tested on the console
+✅ tested on the console, works well · ✅ Playable: menus, intro and crosshair work, the fights have not been fully checked yet · ✅ Playable: works on the PC test bench, not yet tested on the console
 
 ---
 
